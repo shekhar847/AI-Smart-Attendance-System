@@ -2,7 +2,7 @@ import axios, { AxiosInstance } from "axios";
 
 const DEFAULT_PUBLIC_BACKEND =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
-  "https://ai-attendance-backend-54xl.onrender.com";
+  "https://ai-attendance-backend-rk1l.onrender.com";
 
 const isObsoleteStoredUrl = (url: string, isRemote: boolean): boolean => {
   if (

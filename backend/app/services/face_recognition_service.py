@@ -8,7 +8,7 @@ import httpx
 import numpy as np
 
 _DEFAULT_AI_URL = (
-    "https://ai-smart-attendance-system-2.onrender.com"
+    "https://ai-attendance-ai-service.onrender.com"
     if os.getenv("RENDER")
     else "http://localhost:5000"
 )
