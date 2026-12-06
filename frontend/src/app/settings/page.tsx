@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import {
   User,
   Mail,
@@ -12,10 +11,6 @@ import {
   KeyRound,
   CheckCircle2,
   AlertTriangle,
-  Cpu,
-  BellRing,
-  ArrowRight,
-  Sparkles,
 } from "lucide-react";
 
 import ProtectedRoute from "../../components/ProtectedRoute";
@@ -23,13 +18,11 @@ import DashboardLayout from "../../layouts/DashboardLayout";
 import PageTitle from "../../components/PageTitle";
 import Button from "../../components/Button";
 import Input from "../../components/Input";
-import ThemeToggle from "../../components/ThemeToggle";
 
 import { changePassword } from "../../api/adminApi";
 
 interface PasswordFieldProps {
   label: string;
-  placeholder: string;
   value: string;
   onChange: (val: string) => void;
   show: boolean;
@@ -38,7 +31,6 @@ interface PasswordFieldProps {
 
 function PasswordField({
   label,
-  placeholder,
   value,
   onChange,
   show,
@@ -52,7 +44,6 @@ function PasswordField({
       <div className="relative">
         <Input
           type={show ? "text" : "password"}
-          placeholder={placeholder}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           required
@@ -232,63 +223,6 @@ export default function SettingsPage() {
                 </div>
               </div>
             </div>
-
-            {/* System & Portal Preferences Card */}
-            <div className="rounded-3xl glass-card border border-white/40 dark:border-slate-800/80 p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#c8f135]/15 text-[#65a30d] dark:text-[#c8f135]">
-                    <Cpu size={18} />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                      System Telemetry &amp; Theme
-                    </h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                      Portal security &amp; appearance
-                    </p>
-                  </div>
-                </div>
-                <ThemeToggle />
-              </div>
-
-              <div className="space-y-2.5 pt-2 text-xs">
-                <div className="flex items-center justify-between rounded-xl bg-slate-100/70 dark:bg-slate-800/40 px-3.5 py-2.5 border border-slate-200/60 dark:border-slate-800">
-                  <span className="text-slate-500 dark:text-slate-400">
-                    Access Level
-                  </span>
-                  <span className="font-bold text-slate-800 dark:text-slate-200">
-                    Super Admin (RBAC)
-                  </span>
-                </div>
-                <div className="flex items-center justify-between rounded-xl bg-slate-100/70 dark:bg-slate-800/40 px-3.5 py-2.5 border border-slate-200/60 dark:border-slate-800">
-                  <span className="text-slate-500 dark:text-slate-400">
-                    Auth Encryption
-                  </span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                    JWT + Bcrypt
-                  </span>
-                </div>
-                <div className="flex items-center justify-between rounded-xl bg-slate-100/70 dark:bg-slate-800/40 px-3.5 py-2.5 border border-slate-200/60 dark:border-slate-800">
-                  <span className="text-slate-500 dark:text-slate-400">
-                    Biometric Engine
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-bold text-[#65a30d] dark:text-[#c8f135]">
-                    <Sparkles size={12} /> 128-d Neural Embeddings
-                  </span>
-                </div>
-              </div>
-
-              <Link
-                href="/alert-settings"
-                className="flex items-center justify-between rounded-2xl border border-[#c8f135]/25 bg-[#c8f135]/10 px-4 py-3 text-xs font-bold text-slate-900 dark:text-[#c8f135] hover:bg-[#c8f135]/20 transition-colors"
-              >
-                <span className="flex items-center gap-2">
-                  <BellRing size={15} /> Configure Parent Alert Settings
-                </span>
-                <ArrowRight size={15} />
-              </Link>
-            </div>
           </div>
 
           {/* Right Column: Update Security Password */}
@@ -313,7 +247,6 @@ export default function SettingsPage() {
             <div className="space-y-4">
               <PasswordField
                 label="Current Password"
-                placeholder="Enter current password"
                 value={currentPassword}
                 onChange={setCurrentPassword}
                 show={showCurrentPassword}
@@ -323,7 +256,6 @@ export default function SettingsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <PasswordField
                   label="New Password"
-                  placeholder="Minimum 6 characters"
                   value={newPassword}
                   onChange={setNewPassword}
                   show={showNewPassword}
@@ -332,7 +264,6 @@ export default function SettingsPage() {
 
                 <PasswordField
                   label="Confirm New Password"
-                  placeholder="Re-enter new password"
                   value={confirmPassword}
                   onChange={setConfirmPassword}
                   show={showConfirmPassword}
