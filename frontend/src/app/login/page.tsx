@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Mail,
   Lock,
@@ -14,6 +14,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { getBaseURL } from "../../api/client";
 import {
   loginAdmin,
   loginTeacher,
@@ -39,13 +40,19 @@ const parseErrorMessage = (err: any, defaultMsg: string): string => {
     return detail.message || detail.msg || JSON.stringify(detail);
   }
   if (err.message === "Network Error" || !err.response) {
-    return "Cannot connect to backend server. Please check backend server status.";
+    const reason = err.code || err.message || "Network Error";
+    return `Cannot connect to backend server (${getBaseURL()}): ${reason}`;
   }
   return err.message || defaultMsg;
 };
 
 export default function LoginPage() {
   const router = useRouter();
+
+  // Wake up Render free-tier backend as soon as login page opens
+  useEffect(() => {
+    fetch(`${getBaseURL()}/health`).catch(() => {});
+  }, []);
 
   // Role state: "admin" | "teacher" | "student"
   const [activeRole, setActiveRole] = useState<"admin" | "teacher" | "student">("admin");
