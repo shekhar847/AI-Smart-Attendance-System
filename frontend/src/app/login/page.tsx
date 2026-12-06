@@ -28,6 +28,7 @@ import Logo from "../../components/Logo";
 import Card from "../../components/Card";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
+import Footer from "../../components/Footer";
 
 const parseErrorMessage = (err: any, defaultMsg: string): string => {
   if (!err) return defaultMsg;
@@ -169,10 +170,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-300">
-      <HeroSection />
+    <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      <div className="flex flex-1">
+        <HeroSection />
 
-      <div className="flex w-full lg:w-1/2 items-center justify-center p-6 sm:p-12">
+        <div className="flex w-full lg:w-1/2 items-center justify-center p-6 sm:p-12">
         <div className="w-full max-w-md space-y-6">
           <Logo />
 
@@ -310,6 +312,9 @@ export default function LoginPage() {
           </Card>
         </div>
       </div>
+      </div>
+
+      <Footer />
 
       {/* Forgot Password Modal */}
       {showForgotModal && (

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
+import Footer from "../components/Footer";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -48,6 +49,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         <main className="flex-1 p-4 sm:p-6 md:p-8 min-w-0 overflow-x-hidden">
           <div className="mx-auto w-full max-w-7xl">{children}</div>
         </main>
+
+        {/* Global Footer */}
+        <Footer />
       </div>
     </div>
   );
