@@ -40,8 +40,11 @@ export default function Footer({ className = "" }: FooterProps) {
           >
             GitHub <ExternalLink size={12} />
           </a>
-          <span className="text-slate-400 dark:text-slate-500">
-            © {new Date().getFullYear()} Shekhar Kumar
+          <span className="text-slate-500 dark:text-slate-400">
+            Crafted with ♥ by{" "}
+            <span className="font-bold text-[#65a30d] dark:text-[#c8f135]">
+              Mr. Shekhar Kumar
+            </span>
           </span>
         </div>
       </div>
