@@ -5,7 +5,9 @@ export const metadata: Metadata = {
   title: "AI Smart Attendance System",
   description: "Advanced AI Face Recognition & Attendance Management System",
   icons: {
-    icon: "/favicon.svg",
+    icon: "/favicon.svg?v=2",
+    shortcut: "/favicon.svg?v=2",
+    apple: "/favicon.svg?v=2",
   },
 };
 
