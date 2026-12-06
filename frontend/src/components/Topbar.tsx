@@ -7,8 +7,6 @@ import { useRouter } from "next/navigation";
 import {
   Bell,
   Search,
-  Moon,
-  Sun,
   ChevronDown,
   User,
   Settings,
@@ -22,6 +20,7 @@ import {
   Menu,
 } from "lucide-react";
 import { NotificationItem } from "../types";
+import ThemeToggle from "./ThemeToggle";
 
 interface TopbarProps {
   onToggleSidebar: () => void;
@@ -70,14 +69,6 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
 
   useEffect(() => {
     setMounted(true);
-    const theme = localStorage.getItem("theme");
-    const isDark = theme !== "light";
-    setDarkMode(isDark);
-    if (isDark) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
 
     const adminJson = localStorage.getItem("admin") || localStorage.getItem("user");
     if (adminJson) {
@@ -101,18 +92,6 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  const toggleDarkMode = () => {
-    const nextDark = !darkMode;
-    setDarkMode(nextDark);
-    if (nextDark) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
-  };
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -158,17 +137,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
       {/* Right Action Icons */}
       <div className="flex items-center gap-2 sm:gap-3">
         {/* Dark Mode Toggle */}
-        <button
-          onClick={toggleDarkMode}
-          className="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:scale-105"
-          title="Toggle Theme"
-        >
-          {darkMode ? (
-            <Sun size={20} className="text-amber-400" />
-          ) : (
-            <Moon size={20} className="text-slate-700" />
-          )}
-        </button>
+        <ThemeToggle onThemeChange={setDarkMode} />
 
         {/* Notifications */}
         <div className="relative" ref={notificationRef}>

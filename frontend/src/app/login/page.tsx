@@ -29,6 +29,7 @@ import Card from "../../components/Card";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import Footer from "../../components/Footer";
+import ThemeToggle from "../../components/ThemeToggle";
 
 const parseErrorMessage = (err: any, defaultMsg: string): string => {
   if (!err) return defaultMsg;
@@ -170,7 +171,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <div className="relative flex min-h-screen flex-col bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-40">
+        <ThemeToggle />
+      </div>
       <div className="flex flex-1">
         <HeroSection />
 
