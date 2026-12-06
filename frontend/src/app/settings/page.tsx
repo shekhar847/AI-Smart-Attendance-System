@@ -177,7 +177,7 @@ export default function SettingsPage() {
             {/* Profile Hero Card */}
             <div className="rounded-3xl glass-card border border-white/40 dark:border-slate-800/80 p-6 md:p-7 space-y-6">
               <div className="flex items-center gap-4 pb-5 border-b border-slate-200/70 dark:border-slate-800/80">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#c8f135] to-[#a3e635] text-2xl font-black text-slate-950 shadow-lg shadow-[#c8f135]/25">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#a7d96b] to-[#8ec957] text-2xl font-black text-slate-950 shadow-lg shadow-[#a7d96b]/25">
                   {initial}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -185,7 +185,7 @@ export default function SettingsPage() {
                     <h3 className="text-lg font-extrabold text-slate-900 dark:text-white truncate">
                       {name || "Administrator"}
                     </h3>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#c8f135]/30 bg-[#c8f135]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#65a30d] dark:text-[#c8f135]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#a7d96b]/30 bg-[#a7d96b]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#65a30d] dark:text-[#a7d96b]">
                       <ShieldCheck size={11} /> Admin
                     </span>
                   </div>
@@ -231,7 +231,7 @@ export default function SettingsPage() {
             className="lg:col-span-7 rounded-3xl glass-card border border-white/40 dark:border-slate-800/80 p-6 md:p-8 space-y-6"
           >
             <div className="flex items-center gap-3.5 pb-5 border-b border-slate-200/70 dark:border-slate-800/80">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#c8f135] text-slate-950 shadow-md shadow-[#c8f135]/25">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#a7d96b] text-slate-950 shadow-md shadow-[#a7d96b]/25">
                 <KeyRound size={20} />
               </div>
               <div>

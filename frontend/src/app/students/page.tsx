@@ -205,7 +205,7 @@ export default function StudentsPage() {
                 setEditingStudent(null);
                 setOpenModal(true);
               }}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#c8f135] px-5 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-[#c8f135]/25 transition hover:bg-[#b5e028] active:scale-95"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#a7d96b] px-5 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-[#a7d96b]/25 transition hover:bg-[#95c956] active:scale-95"
             >
               <Plus size={16} />
               Add Student

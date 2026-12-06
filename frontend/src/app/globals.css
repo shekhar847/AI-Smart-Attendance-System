@@ -6,7 +6,7 @@
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    @apply antialiased selection:bg-[#c8f135]/30 selection:text-[#c8f135];
+    @apply antialiased selection:bg-[#a7d96b]/30 selection:text-[#a7d96b];
   }
 }
 
@@ -28,7 +28,7 @@
   border-radius: 9999px;
 }
 .sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: #c8f135;
+  background: #a7d96b;
 }
 
 .dropdown-opaque-box {
@@ -90,13 +90,13 @@
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #84cc16 0%, #a3e635 50%, #65a30d 100%);
+  background: linear-gradient(135deg, #84cc16 0%, #8ec957 50%, #65a30d 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .dark .gradient-text {
-  background: linear-gradient(135deg, #c8f135 0%, #a3e635 50%, #bef264 100%);
+  background: linear-gradient(135deg, #a7d96b 0%, #8ec957 50%, #b7e484 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

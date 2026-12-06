@@ -133,7 +133,7 @@ export default function NotificationsPage() {
               <button
                 onClick={markAllRead}
                 disabled={markingAll}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#c8f135] px-5 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-[#c8f135]/25 hover:bg-[#b5e028] transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#a7d96b] px-5 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-[#a7d96b]/25 hover:bg-[#95c956] transition"
               >
                 <CheckCheck size={16} />
                 Mark All Read
