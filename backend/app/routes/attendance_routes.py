@@ -10,7 +10,7 @@ from app.models.attendance_model import Attendance
 from app.models.student_model import Student
 from app.models.unauthorized_entry_model import UnauthorizedEntry
 from app.schemas.attendance_schema import Attendance as AttendanceSchema
-from app.services.face_recognition_service import recognize_face
+from app.services.face_recognition_service import recognize_face, generate_face_encoding
 from app.utils.geo_utils import haversine
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -87,6 +87,17 @@ def recognize_student(
             shutil.copyfileobj(file.file, buffer)
 
         students = db.query(Student).all()
+
+        # Backfill missing face_encoding for students who already have a photo on disk
+        updated_encodings = False
+        for s in students:
+            if not s.face_encoding and s.photo and os.path.exists(s.photo):
+                enc = generate_face_encoding(s.photo)
+                if isinstance(enc, str):
+                    s.face_encoding = enc
+                    updated_encodings = True
+        if updated_encodings:
+            db.commit()
 
         result = recognize_face(temp_path, students)
 
