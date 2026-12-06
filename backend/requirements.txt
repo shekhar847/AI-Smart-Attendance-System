@@ -13,6 +13,5 @@ python-multipart>=0.0.6
 httpx>=0.27.0
 pandas
 openpyxl
-dlib-bin>=20.0.1
-face-recognition-models>=0.3.0
-face_recognition>=1.3.0
+# Note: face_recognition / dlib omitted from cloud backend requirements to avoid >8GB OOM builds on Render;
+# cloud backend delegates biometric encoding/matching to AI_SERVICE_URL (ai-service).

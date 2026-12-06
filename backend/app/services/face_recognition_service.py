@@ -8,12 +8,14 @@ import httpx
 import numpy as np
 
 AI_SERVICE_URL = os.getenv("AI_SERVICE_URL", "http://localhost:5000").rstrip("/")
+IS_REMOTE_AI_SERVICE = AI_SERVICE_URL.startswith("https://")
 
 
 def check_ai_service_online() -> bool:
     """Quick health probe for external AI microservice."""
     try:
-        r = httpx.get(f"{AI_SERVICE_URL}/health", timeout=0.3)
+        timeout = 60.0 if IS_REMOTE_AI_SERVICE else 1.5
+        r = httpx.get(f"{AI_SERVICE_URL}/health", timeout=timeout)
         return r.status_code == 200
     except Exception:
         return False
@@ -52,7 +54,7 @@ def generate_face_encoding(image_path: str):
                 resp = httpx.post(
                     f"{AI_SERVICE_URL}/extract-encoding",
                     files={"file": (os.path.basename(image_path), img_file, "image/jpeg")},
-                    timeout=httpx.Timeout(4.0, connect=1.5)
+                    timeout=httpx.Timeout(65.0 if IS_REMOTE_AI_SERVICE else 5.0, connect=15.0 if IS_REMOTE_AI_SERVICE else 1.5)
                 )
             if resp.status_code == 400:
                 return {"error": "no_face"}
@@ -141,7 +143,7 @@ def recognize_face(image_path: str, students, tolerance: float = 0.6):
                     f"{AI_SERVICE_URL}/recognize-face",
                     files={"file": (os.path.basename(image_path), img_file, "image/jpeg")},
                     data={"known_students_json": json.dumps(known_students), "tolerance": str(tolerance)},
-                    timeout=httpx.Timeout(5.0, connect=1.5)
+                    timeout=httpx.Timeout(65.0 if IS_REMOTE_AI_SERVICE else 5.0, connect=15.0 if IS_REMOTE_AI_SERVICE else 1.5)
                 )
 
             if resp.status_code == 200:
