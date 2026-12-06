@@ -2,7 +2,18 @@ import axios, { AxiosInstance } from "axios";
 
 const DEFAULT_PUBLIC_BACKEND =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
-  "https://removing-gore-quarters-suits.trycloudflare.com";
+  "https://ai-attendance-backend-54xl.onrender.com";
+
+const isObsoleteStoredUrl = (url: string, isRemote: boolean): boolean => {
+  if (
+    url.includes("vercel.app") ||
+    url.includes("serveousercontent.com") ||
+    url.includes("trycloudflare.com")
+  ) {
+    return true;
+  }
+  return isRemote && (url.includes("localhost") || url.includes("127.0.0.1"));
+};
 
 export const getBaseURL = (): string => {
   if (typeof window !== "undefined") {
@@ -13,18 +24,7 @@ export const getBaseURL = (): string => {
 
     if (customUrl && customUrl.trim()) {
       const trimmed = customUrl.trim().replace(/\/+$/, "");
-      // If accessing remotely (e.g. mobile on Vercel) and localhost, vercel.app or old dead tunnel is saved, purge it!
-      if (
-        isRemote &&
-        (trimmed.includes("localhost") ||
-          trimmed.includes("127.0.0.1") ||
-          trimmed.includes("vercel.app") ||
-          trimmed.includes("serveousercontent.com"))
-      ) {
-        localStorage.removeItem("backend_api_url");
-        return DEFAULT_PUBLIC_BACKEND;
-      }
-      if (trimmed.includes("vercel.app") || trimmed.includes("serveousercontent.com")) {
+      if (isObsoleteStoredUrl(trimmed, isRemote)) {
         localStorage.removeItem("backend_api_url");
       } else {
         return trimmed;
@@ -37,33 +37,13 @@ export const getBaseURL = (): string => {
 
 const API: AxiosInstance = axios.create({
   baseURL: getBaseURL(),
-  timeout: 30000,
+  timeout: 65000,
 });
 
 API.interceptors.request.use(
   (config) => {
     if (typeof window !== "undefined") {
-      const isRemote =
-        window.location.hostname !== "localhost" &&
-        window.location.hostname !== "127.0.0.1";
-
-      const customUrl = localStorage.getItem("backend_api_url");
-      if (customUrl && customUrl.trim()) {
-        const trimmed = customUrl.trim().replace(/\/+$/, "");
-        if (
-          isRemote &&
-          (trimmed.includes("localhost") ||
-            trimmed.includes("127.0.0.1") ||
-            trimmed.includes("vercel.app") ||
-            trimmed.includes("serveousercontent.com"))
-        ) {
-          config.baseURL = DEFAULT_PUBLIC_BACKEND;
-        } else if (!trimmed.includes("vercel.app") && !trimmed.includes("serveousercontent.com")) {
-          config.baseURL = trimmed;
-        }
-      } else if (isRemote) {
-        config.baseURL = DEFAULT_PUBLIC_BACKEND;
-      }
+      config.baseURL = getBaseURL();
 
       const token =
         localStorage.getItem("token") ||

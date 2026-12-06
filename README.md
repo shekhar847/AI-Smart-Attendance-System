@@ -18,7 +18,8 @@ Designed for Universities, Colleges, and Enterprise Campuses with seamless cross
 - **Frontend Cloud Portal**: [https://ai-smart-attendance-system-red.vercel.app](https://ai-smart-attendance-system-red.vercel.app)
 - **Default Super Admin**: `admin@gmail.com` / `admin123`
 - **Secondary Admin**: `shekhar32542@gmail.com` / `admin123`
-- **Live Cloudflare Backend Tunnel**: `https://removing-gore-quarters-suits.trycloudflare.com`
+- **Live Production Backend (Render)**: [https://ai-attendance-backend-54xl.onrender.com](https://ai-attendance-backend-54xl.onrender.com)
+- **AI Face Recognition Microservice (Render)**: [https://ai-smart-attendance-system-2.onrender.com](https://ai-smart-attendance-system-2.onrender.com)
 
 ---
 

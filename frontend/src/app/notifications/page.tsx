@@ -16,8 +16,9 @@ import ProtectedRoute from "../../components/ProtectedRoute";
 import DashboardLayout from "../../layouts/DashboardLayout";
 import PageTitle from "../../components/PageTitle";
 import { NotificationItem } from "../../types";
+import { getBaseURL } from "../../api/client";
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+const API_URL = getBaseURL();
 
 export default function NotificationsPage() {
   const router = useRouter();
