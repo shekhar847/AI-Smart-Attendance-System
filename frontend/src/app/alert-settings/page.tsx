@@ -777,6 +777,12 @@ export default function AlertSettingsPage() {
               </div>
 
               <div className="mt-4 space-y-4">
+                {settings.provider === "mock" && (
+                  <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3 text-xs font-semibold text-amber-700 dark:text-amber-300">
+                    Demo Simulator is currently selected — real SMS/WhatsApp will NOT reach your phone. Close this popup and select <strong>Twilio Cloud</strong>, <strong>Fast2SMS</strong>, or <strong>Email (SMTP)</strong> first.
+                  </div>
+                )}
+
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Channel
