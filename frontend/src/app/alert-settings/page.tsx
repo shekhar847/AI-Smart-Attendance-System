@@ -15,6 +15,7 @@ import {
   X,
   MessageSquare,
   Send,
+  Mail,
 } from "lucide-react";
 
 import ProtectedRoute from "../../components/ProtectedRoute";
@@ -47,6 +48,11 @@ const PROVIDER_OPTIONS = [
     title: "Fast2SMS",
     desc: "Indian SMS Gateway",
   },
+  {
+    id: "email",
+    title: "Email (SMTP)",
+    desc: "Free Gmail / SMTP alerts",
+  },
 ];
 
 export default function AlertSettingsPage() {
@@ -58,6 +64,11 @@ export default function AlertSettingsPage() {
     auth_token: "",
     from_number: "",
     api_key: "",
+    smtp_host: "smtp.gmail.com",
+    smtp_port: 587,
+    smtp_email: "",
+    smtp_password: "",
+    email_subject: "Attendance Alert: {student_name} Marked Absent",
     message_template:
       "Dear Parent, your child {student_name} (Roll: {roll}) is marked ABSENT today ({date}). Please contact administration if unexpected.",
   });
@@ -74,6 +85,7 @@ export default function AlertSettingsPage() {
   const [showTestModal, setShowTestModal] = useState(false);
   const [testPhone, setTestPhone] = useState("");
   const [testChannel, setTestChannel] = useState("sms");
+  const [testSubject, setTestSubject] = useState("");
   const [testCustomMsg, setTestCustomMsg] = useState("");
   const [testLoading, setTestLoading] = useState(false);
   const [testResult, setTestResult] = useState<string | null>(null);
@@ -143,7 +155,11 @@ export default function AlertSettingsPage() {
 
   const handleSendTest = async () => {
     if (!testPhone.trim()) {
-      setTestResult("[FAILED] Please enter a recipient phone number.");
+      setTestResult(
+        testChannel === "email"
+          ? "[FAILED] Please enter a recipient email address."
+          : "[FAILED] Please enter a recipient phone number."
+      );
       return;
     }
     setTestLoading(true);
@@ -153,6 +169,7 @@ export default function AlertSettingsPage() {
         phone: testPhone,
         channel: testChannel,
         message: testCustomMsg || undefined,
+        subject: testChannel === "email" && testSubject.trim() ? testSubject.trim() : undefined,
       });
       const statusStr = res.data?.status || "SENT";
       const detailStr =
@@ -194,20 +211,21 @@ export default function AlertSettingsPage() {
     <ProtectedRoute allowedRoles={["admin", "teacher"]}>
       <DashboardLayout>
         <PageTitle
-          title="Parent Alerts & SMS"
-          subtitle="Send automatic SMS or WhatsApp alerts to parents when a student is absent"
+          title="Parent Alerts & Notifications"
+          subtitle="Send automatic SMS, WhatsApp, or Email alerts to parents when a student is absent"
         >
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => {
                 setTestResult(null);
+                setTestChannel(settings.provider === "email" ? "email" : "sms");
                 setShowTestModal(true);
               }}
               className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition cursor-pointer"
             >
               <Smartphone size={15} className="text-[#65a30d] dark:text-[#a7d96b]" />
-              Send Test SMS
+              Send Test Alert
             </button>
             <button
               type="button"
@@ -318,7 +336,7 @@ export default function AlertSettingsPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {PROVIDER_OPTIONS.map((opt) => {
                   const selected = settings.provider === opt.id;
                   return (
@@ -360,33 +378,54 @@ export default function AlertSettingsPage() {
                   />
                 </div>
 
-                <div className="sm:col-span-2">
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Alert Message Template
-                  </label>
-                  <textarea
-                    rows={2}
-                    value={settings.message_template}
-                    onChange={(e) =>
-                      setSettings({
-                        ...settings,
-                        message_template: e.target.value,
-                      })
-                    }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-3 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b] leading-relaxed"
-                  />
-                  <p className="mt-1 text-[11px] text-slate-400">
-                    Tags:{" "}
-                    <code className="text-[#65a30d] dark:text-[#a7d96b]">
-                      {"{student_name}"}
-                    </code>{" "}
-                    <code className="text-[#65a30d] dark:text-[#a7d96b]">
-                      {"{roll}"}
-                    </code>{" "}
-                    <code className="text-[#65a30d] dark:text-[#a7d96b]">
-                      {"{date}"}
-                    </code>
-                  </p>
+                <div className="sm:col-span-2 space-y-3">
+                  {settings.provider === "email" && (
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        Email Subject Line
+                      </label>
+                      <input
+                        type="text"
+                        value={settings.email_subject || ""}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            email_subject: e.target.value,
+                          })
+                        }
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                      />
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Alert Message Template
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={settings.message_template}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          message_template: e.target.value,
+                        })
+                      }
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-3 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b] leading-relaxed"
+                    />
+                    <p className="mt-1 text-[11px] text-slate-400">
+                      Tags:{" "}
+                      <code className="text-[#65a30d] dark:text-[#a7d96b]">
+                        {"{student_name}"}
+                      </code>{" "}
+                      <code className="text-[#65a30d] dark:text-[#a7d96b]">
+                        {"{roll}"}
+                      </code>{" "}
+                      <code className="text-[#65a30d] dark:text-[#a7d96b]">
+                        {"{date}"}
+                      </code>
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -408,10 +447,95 @@ export default function AlertSettingsPage() {
                     the table below.
                   </p>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Want real messages on a phone? Select{" "}
-                    <strong>Twilio Cloud</strong> or <strong>Fast2SMS</strong> on
-                    the left.
+                    Want real delivery? Select{" "}
+                    <strong>Email (SMTP)</strong>,{" "}
+                    <strong>Twilio Cloud</strong>, or <strong>Fast2SMS</strong>{" "}
+                    on the left.
                   </p>
+                </div>
+              ) : settings.provider === "email" ? (
+                <div className="space-y-3.5">
+                  <div className="flex items-center gap-2">
+                    <Mail size={16} className="text-[#65a30d] dark:text-[#a7d96b]" />
+                    <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                      Email (SMTP) Credentials
+                    </h4>
+                  </div>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    For Gmail, enter your Gmail address and a{" "}
+                    <strong>16-character App Password</strong> (Google Account →
+                    Security → App Passwords).
+                  </p>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Sender Email Address
+                    </label>
+                    <input
+                      type="email"
+                      name="smtp_sender_email"
+                      autoComplete="off"
+                      value={settings.smtp_email || ""}
+                      onChange={(e) =>
+                        setSettings({ ...settings, smtp_email: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      SMTP / Gmail App Password
+                    </label>
+                    <input
+                      type="password"
+                      name="smtp_app_password"
+                      autoComplete="new-password"
+                      value={settings.smtp_password || ""}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          smtp_password: e.target.value,
+                        })
+                      }
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2.5">
+                    <div className="col-span-2">
+                      <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        SMTP Host
+                      </label>
+                      <input
+                        type="text"
+                        value={settings.smtp_host || "smtp.gmail.com"}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            smtp_host: e.target.value,
+                          })
+                        }
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        Port
+                      </label>
+                      <input
+                        type="number"
+                        value={settings.smtp_port || 587}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            smtp_port: Number(e.target.value) || 587,
+                          })
+                        }
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                      />
+                    </div>
+                  </div>
                 </div>
               ) : settings.provider === "fast2sms" ? (
                 <div className="space-y-4">
@@ -557,7 +681,7 @@ export default function AlertSettingsPage() {
               <thead className="bg-slate-50 dark:bg-slate-800/60 font-bold uppercase tracking-wider text-slate-400">
                 <tr>
                   <th className="p-3.5 pl-6">Recipient</th>
-                  <th className="p-3.5">Phone</th>
+                  <th className="p-3.5">Phone / Email</th>
                   <th className="p-3.5">Channel</th>
                   <th className="p-3.5">Message / Result</th>
                   <th className="p-3.5 pr-6 text-right">Status</th>
@@ -610,8 +734,8 @@ export default function AlertSettingsPage() {
                       colSpan={5}
                       className="p-8 text-center text-slate-400"
                     >
-                      No alerts sent yet. Click &ldquo;Send Test SMS&rdquo; above to
-                      test.
+                      No alerts sent yet. Click &ldquo;Send Test Alert&rdquo; above
+                      to test.
                     </td>
                   </tr>
                 )}
@@ -645,19 +769,6 @@ export default function AlertSettingsPage() {
               <div className="mt-4 space-y-4">
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Recipient Phone Number *
-                  </label>
-                  <input
-                    type="tel"
-                    placeholder="+919876543210"
-                    value={testPhone}
-                    onChange={(e) => setTestPhone(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-xs text-slate-800 dark:text-slate-100 outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Channel
                   </label>
                   <select
@@ -667,8 +778,43 @@ export default function AlertSettingsPage() {
                   >
                     <option value="sms">SMS Text</option>
                     <option value="whatsapp">WhatsApp Message</option>
+                    <option value="email">Email Message</option>
                   </select>
                 </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    {testChannel === "email"
+                      ? "Recipient Email Address *"
+                      : "Recipient Phone Number *"}
+                  </label>
+                  <input
+                    type={testChannel === "email" ? "email" : "tel"}
+                    placeholder={
+                      testChannel === "email"
+                        ? "parent@gmail.com"
+                        : "+919876543210"
+                    }
+                    value={testPhone}
+                    onChange={(e) => setTestPhone(e.target.value)}
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-xs text-slate-800 dark:text-slate-100 outline-none"
+                  />
+                </div>
+
+                {testChannel === "email" && (
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Email Subject (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Attendance Alert Test"
+                      value={testSubject}
+                      onChange={(e) => setTestSubject(e.target.value)}
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-xs text-slate-800 dark:text-slate-100 outline-none"
+                    />
+                  </div>
+                )}
 
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">

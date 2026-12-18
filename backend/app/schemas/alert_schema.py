@@ -11,6 +11,11 @@ class AlertSettingSchema(BaseModel):
     auth_token: Optional[str] = None
     from_number: Optional[str] = None
     api_key: Optional[str] = None
+    smtp_host: Optional[str] = "smtp.gmail.com"
+    smtp_port: Optional[int] = 587
+    smtp_email: Optional[str] = None
+    smtp_password: Optional[str] = None
+    email_subject: Optional[str] = "Attendance Alert: {student_name} Marked Absent"
     message_template: str = "Dear Parent, your child {student_name} (Roll: {roll}) is marked ABSENT today ({date}). Please contact administration if unexpected."
 
     class Config:
@@ -19,8 +24,9 @@ class AlertSettingSchema(BaseModel):
 
 class TestAlertSchema(BaseModel):
     phone: str
-    channel: str = "mock"  # "whatsapp", "sms", "mock"
+    channel: str = "mock"  # "whatsapp", "sms", "email", "mock"
     message: Optional[str] = None
+    subject: Optional[str] = None
 
 
 class AlertLogResponse(BaseModel):

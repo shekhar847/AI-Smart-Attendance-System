@@ -53,6 +53,11 @@ export interface AlertSettingsData {
   auth_token?: string;
   from_number?: string;
   api_key?: string;
+  smtp_host?: string;
+  smtp_port?: number;
+  smtp_email?: string;
+  smtp_password?: string;
+  email_subject?: string;
   message_template: string;
 }
 

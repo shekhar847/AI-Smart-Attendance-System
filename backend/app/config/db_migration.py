@@ -39,6 +39,22 @@ def migrate_db():
                     logger.info("[MIGRATION] Added password column to teachers table.")
                 conn.commit()
 
+        # 3. Update alert_settings table for Email / SMTP support
+        if inspector.has_table("alert_settings"):
+            columns = [c["name"] for c in inspector.get_columns("alert_settings")]
+            with engine.connect() as conn:
+                if "smtp_host" not in columns:
+                    conn.execute(text("ALTER TABLE alert_settings ADD COLUMN smtp_host VARCHAR(120) DEFAULT 'smtp.gmail.com'"))
+                if "smtp_port" not in columns:
+                    conn.execute(text("ALTER TABLE alert_settings ADD COLUMN smtp_port INTEGER DEFAULT 587"))
+                if "smtp_email" not in columns:
+                    conn.execute(text("ALTER TABLE alert_settings ADD COLUMN smtp_email VARCHAR(150)"))
+                if "smtp_password" not in columns:
+                    conn.execute(text("ALTER TABLE alert_settings ADD COLUMN smtp_password VARCHAR(255)"))
+                if "email_subject" not in columns:
+                    conn.execute(text("ALTER TABLE alert_settings ADD COLUMN email_subject VARCHAR(255) DEFAULT 'Attendance Alert: {student_name} Marked Absent'"))
+                conn.commit()
+
         logger.info("[MIGRATION] Database schema check & auto-migration completed successfully.")
     except Exception as e:
         logger.warning(f"[MIGRATION WARNING] Auto-migration error: {e}")

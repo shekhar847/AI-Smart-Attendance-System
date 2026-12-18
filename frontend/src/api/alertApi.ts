@@ -14,6 +14,7 @@ export const testSendAlert = (data: {
   phone: string;
   channel: string;
   message?: string;
+  subject?: string;
 }) => API.post("/alerts/test", data);
 
 export const getAlertLogs = (studentId: number | string | null = null) =>

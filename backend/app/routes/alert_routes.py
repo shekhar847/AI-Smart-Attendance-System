@@ -48,6 +48,11 @@ def update_alert_settings(
     setting.auth_token = data.auth_token.strip() if data.auth_token else None
     setting.from_number = data.from_number.strip() if data.from_number else None
     setting.api_key = data.api_key.strip() if data.api_key else None
+    setting.smtp_host = (data.smtp_host or "smtp.gmail.com").strip()
+    setting.smtp_port = data.smtp_port or 587
+    setting.smtp_email = data.smtp_email.strip() if data.smtp_email else None
+    setting.smtp_password = data.smtp_password.strip() if data.smtp_password else None
+    setting.email_subject = (data.email_subject or "Attendance Alert: {student_name} Marked Absent").strip()
     setting.message_template = data.message_template.strip()
 
     db.commit()
@@ -80,7 +85,13 @@ async def test_send_alert(
     setting = get_or_create_settings(db)
     msg = data.message or f"Test message from AI Smart Attendance System sent via {data.channel.upper()}."
 
-    status_str, info = await send_message(data.phone, msg, data.channel, setting)
+    status_str, info = await send_message(
+        data.phone,
+        msg,
+        data.channel,
+        setting,
+        subject=data.subject,
+    )
 
     log_entry = AlertLog(
         student_id=None,

@@ -16,6 +16,17 @@ class AlertSetting(Base):
     auth_token = Column(String(255), nullable=True)
     from_number = Column(String(50), nullable=True)  # e.g. "+14155238886" or "whatsapp:+14155238886"
     api_key = Column(String(255), nullable=True)
+
+    # Email / SMTP configuration fields
+    smtp_host = Column(String(120), default="smtp.gmail.com", nullable=True)
+    smtp_port = Column(Integer, default=587, nullable=True)
+    smtp_email = Column(String(150), nullable=True)
+    smtp_password = Column(String(255), nullable=True)
+    email_subject = Column(
+        String(255),
+        default="Attendance Alert: {student_name} Marked Absent",
+        nullable=True,
+    )
     
     message_template = Column(
         Text,
@@ -30,8 +41,8 @@ class AlertLog(Base):
     student_id = Column(Integer, ForeignKey("students.id"), nullable=True)
     student_name = Column(String(100), nullable=False)
     roll = Column(String(50), nullable=True)
-    parent_phone = Column(String(50), nullable=False)
-    channel = Column(String(50), default="mock")  # "whatsapp", "sms", "mock"
+    parent_phone = Column(String(120), nullable=False)
+    channel = Column(String(50), default="mock")  # "whatsapp", "sms", "email", "mock"
     status = Column(String(50), default="SENT")  # "SENT", "FAILED", "SIMULATED"
     message = Column(Text, nullable=False)
     sent_at = Column(DateTime, default=datetime.utcnow, nullable=False)

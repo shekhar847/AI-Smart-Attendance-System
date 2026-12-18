@@ -1,5 +1,8 @@
+import asyncio
 import logging
 import re
+import smtplib
+from email.message import EmailMessage
 from datetime import datetime, date, timezone, timedelta
 import httpx
 
@@ -20,6 +23,9 @@ def get_or_create_settings(db: Session) -> AlertSetting:
             enabled=True,
             cutoff_time="09:00",
             provider="mock",
+            smtp_host="smtp.gmail.com",
+            smtp_port=587,
+            email_subject="Attendance Alert: {student_name} Marked Absent",
             message_template=(
                 "Dear Parent, your child {student_name} (Roll: {roll}) is marked ABSENT "
                 "today ({date}). Please contact administration if unexpected."
@@ -129,38 +135,130 @@ async def _send_via_fast2sms(
         return ("FAILED", err_msg)
 
 
+def _send_email_sync(
+    smtp_host: str,
+    smtp_port: int,
+    smtp_email: str,
+    smtp_password: str,
+    recipient_email: str,
+    subject: str,
+    body: str,
+) -> None:
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = f"AI Smart Attendance <{smtp_email}>"
+    msg["To"] = recipient_email
+    msg.set_content(body)
+    msg.add_alternative(
+        f"""
+        <div style="font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:16px;background:#ffffff;color:#0f172a;">
+          <div style="display:inline-block;padding:6px 12px;border-radius:8px;background:#a7d96b;color:#0f172a;font-weight:800;font-size:12px;margin-bottom:16px;">
+            SmartAttend OS • Parent Alert
+          </div>
+          <h2 style="margin:0 0 12px;font-size:18px;color:#0f172a;">{subject}</h2>
+          <p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#334155;">{body}</p>
+          <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;" />
+          <p style="margin:0;font-size:11px;color:#64748b;">Automated notification from AI Smart Attendance System.</p>
+        </div>
+        """,
+        subtype="html",
+    )
+
+    if smtp_port == 465:
+        with smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=15) as server:
+            server.login(smtp_email, smtp_password)
+            server.send_message(msg)
+    else:
+        with smtplib.SMTP(smtp_host, smtp_port, timeout=15) as server:
+            server.ehlo()
+            server.starttls()
+            server.ehlo()
+            server.login(smtp_email, smtp_password)
+            server.send_message(msg)
+
+
+async def _send_via_email(
+    recipient: str, subject: str, message: str, settings: AlertSetting
+) -> tuple[str, str]:
+    smtp_host = (settings.smtp_host or "smtp.gmail.com").strip()
+    smtp_port = int(settings.smtp_port or 587)
+    smtp_email = (settings.smtp_email or "").strip()
+    smtp_password = (settings.smtp_password or "").strip()
+
+    if not smtp_email or not smtp_password:
+        return (
+            "FAILED",
+            "Missing Sender Email or App Password in Email (SMTP) settings.",
+        )
+
+    if "@" not in recipient or "." not in recipient.split("@")[-1]:
+        return ("FAILED", f"Invalid recipient email address: '{recipient}'.")
+
+    email_subject = (subject or settings.email_subject or "Attendance Alert").strip()
+
+    try:
+        await asyncio.to_thread(
+            _send_email_sync,
+            smtp_host,
+            smtp_port,
+            smtp_email,
+            smtp_password,
+            recipient,
+            email_subject,
+            message,
+        )
+        logger.info(f"[ALERT SERVICE] Email sent successfully to {recipient}")
+        return ("SENT", f"Email sent successfully to {recipient}")
+    except smtplib.SMTPAuthenticationError:
+        return (
+            "FAILED",
+            "SMTP Authentication failed. For Gmail, use a 16-character App Password (Google Account -> Security -> App Passwords).",
+        )
+    except Exception as e:
+        err_msg = f"Email SMTP error: {str(e)}"
+        logger.error(f"[ALERT SERVICE] {err_msg}")
+        return ("FAILED", err_msg)
+
+
 async def send_message(
-    phone: str, message: str, channel: str, settings: AlertSetting
+    recipient: str,
+    message: str,
+    channel: str,
+    settings: AlertSetting,
+    subject: str = None,
 ) -> tuple[str, str]:
     """
-    Sends SMS or WhatsApp message using configured provider (twilio, fast2sms, or mock).
+    Sends SMS, WhatsApp, or Email using configured provider (twilio, fast2sms, email, or mock).
     Returns tuple: (status, info_message)
     """
-    if not phone or not phone.strip():
-        return ("FAILED", "No parent phone number provided")
+    if not recipient or not recipient.strip():
+        return ("FAILED", "No parent phone number or email provided")
 
-    phone_clean = phone.strip()
+    target = recipient.strip()
     configured_provider = (settings.provider or "mock").strip().lower()
     requested_channel = (channel or configured_provider or "mock").strip().lower()
 
+    if requested_channel == "email" or configured_provider == "email":
+        return await _send_via_email(target, subject, message, settings)
+
     if configured_provider == "fast2sms":
-        return await _send_via_fast2sms(phone_clean, message, settings)
+        return await _send_via_fast2sms(target, message, settings)
 
     if configured_provider in ["twilio", "sms", "whatsapp"]:
-        return await _send_via_twilio(phone_clean, message, requested_channel, settings)
+        return await _send_via_twilio(target, message, requested_channel, settings)
 
     # Simulated Mock Provider Fallback
-    logger.info(f"[SIMULATED {requested_channel.upper()} ALERT] Sent to {phone_clean}: {message}")
+    logger.info(f"[SIMULATED {requested_channel.upper()} ALERT] Sent to {target}: {message}")
     return (
         "SIMULATED",
-        f"Simulated {requested_channel.upper()} alert recorded (Mock Mode - switch Gateway Provider to Twilio or Fast2SMS for real SMS)",
+        f"Simulated {requested_channel.upper()} alert recorded (Mock Mode - select Email, Twilio, or Fast2SMS for real delivery)",
     )
 
 
 async def check_and_trigger_absent_alerts(db: Session, target_date: date = None) -> dict:
     """
     Checks attendance records for target_date (default today IST).
-    Identifies absent students and sends parent alerts.
+    Identifies absent students and sends parent alerts via SMS, WhatsApp, or Email.
     """
     if target_date is None:
         target_date = datetime.now(IST).date()
@@ -189,15 +287,20 @@ async def check_and_trigger_absent_alerts(db: Session, target_date: date = None)
     sent_count = 0
     skipped_count = 0
     failed_count = 0
-    is_mock = (settings.provider or "mock").strip().lower() == "mock"
+    provider = (settings.provider or "mock").strip().lower()
+    is_mock = provider == "mock"
+    is_email = provider == "email"
 
     for student in all_students:
         if student.id in present_student_ids:
             continue
 
-        parent_phone = (student.parent_phone or "").strip()
-        if not parent_phone and is_mock:
-            parent_phone = "+919876543210"
+        if is_email:
+            recipient = (student.parent_email or student.email or "").strip()
+        else:
+            recipient = (student.parent_phone or "").strip()
+            if not recipient and is_mock:
+                recipient = "+919876543210"
 
         existing_log = (
             db.query(AlertLog)
@@ -213,31 +316,41 @@ async def check_and_trigger_absent_alerts(db: Session, target_date: date = None)
             continue
 
         parent_name = student.parent_name or "Parent/Guardian"
-        message_body = settings.message_template.format(
-            student_name=student.name,
-            roll=student.roll,
-            date=date_str,
-            parent_name=parent_name,
-            cutoff_time=settings.cutoff_time,
-        )
+        format_vars = {
+            "student_name": student.name,
+            "roll": student.roll,
+            "date": date_str,
+            "parent_name": parent_name,
+            "cutoff_time": settings.cutoff_time,
+        }
+        message_body = settings.message_template.format(**format_vars)
+        subject_line = (
+            settings.email_subject or "Attendance Alert: {student_name} Marked Absent"
+        ).format(**format_vars)
 
-        status, info = await send_message(parent_phone, message_body, settings.provider, settings)
+        status, info = await send_message(
+            recipient,
+            message_body,
+            provider,
+            settings,
+            subject=subject_line,
+        )
 
         alert_log = AlertLog(
             student_id=student.id,
             student_name=student.name,
             roll=student.roll,
-            parent_phone=parent_phone or "Missing",
-            channel=settings.provider,
+            parent_phone=recipient or ("Missing Email" if is_email else "Missing Phone"),
+            channel=provider,
             status=status,
-            message=f"{message_body}" if status != "FAILED" else f"[{info}] {message_body}",
+            message=message_body if status != "FAILED" else f"[{info}] {message_body}",
             sent_at=datetime.utcnow(),
         )
         db.add(alert_log)
 
         notif = Notification(
             title=f"Parent Alert ({student.name})",
-            message=f"Absent alert ({settings.provider.upper()}) for {student.name} ({parent_phone or 'No Phone'}): {status} - {info}",
+            message=f"Absent alert ({provider.upper()}) for {student.name} ({recipient or 'Missing'}): {status} - {info}",
             type="alert",
         )
         db.add(notif)
