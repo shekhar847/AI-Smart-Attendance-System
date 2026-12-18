@@ -433,18 +433,6 @@ export default function AlertSettingsPage() {
                       }
                       className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-3 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b] leading-relaxed"
                     />
-                    <p className="mt-1 text-[11px] text-slate-400">
-                      Tags:{" "}
-                      <code className="text-[#65a30d] dark:text-[#a7d96b]">
-                        {"{student_name}"}
-                      </code>{" "}
-                      <code className="text-[#65a30d] dark:text-[#a7d96b]">
-                        {"{roll}"}
-                      </code>{" "}
-                      <code className="text-[#65a30d] dark:text-[#a7d96b]">
-                        {"{date}"}
-                      </code>
-                    </p>
                   </div>
                 </div>
               </div>
