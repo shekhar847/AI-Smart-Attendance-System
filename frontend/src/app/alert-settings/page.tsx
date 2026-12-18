@@ -185,6 +185,8 @@ export default function AlertSettingsPage() {
     setTestLoading(true);
     setTestResult(null);
     try {
+      // Persist current form mode & credentials before dispatching test so backend matches UI
+      await updateAlertSettings(settings);
       const res = await testSendAlert({
         phone: testPhone,
         channel: testChannel,
