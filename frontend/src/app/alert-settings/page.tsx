@@ -130,6 +130,10 @@ export default function AlertSettingsPage() {
       const statusStr = res.data?.status || "SENT";
       const detailStr = res.data?.detail || res.data?.message || "Test dispatched successfully!";
       setTestResult(`[${statusStr}] ${detailStr}`);
+      try {
+        const logsRes = await getAlertLogs();
+        if (logsRes.data) setLogs(logsRes.data);
+      } catch (_) {}
     } catch (err: any) {
       setTestResult("Test failed: " + (err.response?.data?.detail || err.message));
     } finally {

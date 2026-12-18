@@ -74,14 +74,26 @@ async def test_send_alert(
     user: dict = Depends(require_roles(["admin"]))
 ):
     """
-    Dispatch a test SMS / WhatsApp message to a specific phone number.
+    Dispatch a test SMS / WhatsApp message to a specific phone number and log it.
     Admin only.
     """
     setting = get_or_create_settings(db)
     msg = data.message or f"Test message from AI Smart Attendance System sent via {data.channel.upper()}."
-    
+
     status_str, info = await send_message(data.phone, msg, data.channel, setting)
-    
+
+    log_entry = AlertLog(
+        student_id=None,
+        student_name="Test Dispatch",
+        roll="TEST",
+        parent_phone=data.phone.strip(),
+        channel=data.channel.strip().lower(),
+        status=status_str,
+        message=msg if status_str != "FAILED" else f"[{info}] {msg}",
+    )
+    db.add(log_entry)
+    db.commit()
+
     return {
         "status": status_str,
         "detail": info,
