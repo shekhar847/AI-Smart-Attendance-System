@@ -246,14 +246,14 @@ export default function AlertSettingsPage() {
               }}
               className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition cursor-pointer"
             >
-              <Smartphone size={15} className="text-[#65a30d] dark:text-[#a7d96b]" />
+              <Smartphone size={15} className="text-[#0e7490] dark:text-[#22d3ee]" />
               Send Test Alert
             </button>
             <button
               type="button"
               onClick={handleTriggerNow}
               disabled={triggering}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#a7d96b] px-5 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-[#a7d96b]/25 hover:bg-[#95c956] transition active:scale-95 disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0891b2] px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#0891b2]/25 hover:bg-[#0e7490] transition active:scale-95 disabled:opacity-60 cursor-pointer"
             >
               <Play size={15} />
               {triggering ? "Checking Absent..." : "Notify Absent Now"}
@@ -279,7 +279,7 @@ export default function AlertSettingsPage() {
         {/* Quick Status Overview Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <div className="rounded-2xl glass-card border border-white/40 dark:border-slate-800/80 p-4 flex items-center gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#a7d96b]/15 text-[#65a30d] dark:text-[#a7d96b]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0891b2]/15 text-[#0e7490] dark:text-[#22d3ee]">
               <Clock size={18} />
             </div>
             <div>
@@ -336,7 +336,7 @@ export default function AlertSettingsPage() {
             <div className="lg:col-span-7 space-y-5">
               <div className="flex items-center justify-between gap-4 rounded-2xl bg-slate-100/70 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60 p-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#a7d96b] text-slate-950">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0891b2] text-white">
                     <BellRing size={17} />
                   </div>
                   <div>
@@ -354,7 +354,7 @@ export default function AlertSettingsPage() {
                   onChange={(e) =>
                     setSettings({ ...settings, enabled: e.target.checked })
                   }
-                  className="h-5 w-5 rounded accent-[#a7d96b] cursor-pointer"
+                  className="h-5 w-5 rounded accent-[#0891b2] cursor-pointer"
                 />
               </div>
 
@@ -370,7 +370,7 @@ export default function AlertSettingsPage() {
                       }
                       className={`rounded-2xl border p-3.5 text-left transition cursor-pointer ${
                         selected
-                          ? "border-[#a7d96b] bg-[#a7d96b]/15 shadow-sm"
+                          ? "border-[#0891b2] bg-[#0891b2]/15 shadow-sm"
                           : "border-slate-200 dark:border-slate-700/80 bg-white/60 dark:bg-slate-800/40 hover:border-slate-300 dark:hover:border-slate-600"
                       }`}
                     >
@@ -396,7 +396,7 @@ export default function AlertSettingsPage() {
                     onChange={(e) =>
                       setSettings({ ...settings, cutoff_time: e.target.value })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
                   />
                 </div>
 
@@ -415,7 +415,7 @@ export default function AlertSettingsPage() {
                             email_subject: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
                       />
                     </div>
                   )}
@@ -433,7 +433,7 @@ export default function AlertSettingsPage() {
                           message_template: e.target.value,
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-3 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b] leading-relaxed"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-3 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2] leading-relaxed"
                     />
                   </div>
                 </div>
@@ -466,7 +466,7 @@ export default function AlertSettingsPage() {
               ) : settings.provider === "email" ? (
                 <div className="space-y-3.5">
                   <div className="flex items-center gap-2">
-                    <Mail size={16} className="text-[#65a30d] dark:text-[#a7d96b]" />
+                    <Mail size={16} className="text-[#0e7490] dark:text-[#22d3ee]" />
                     <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
                       Email (SMTP) Credentials
                     </h4>
@@ -715,7 +715,7 @@ export default function AlertSettingsPage() {
                         <td className="p-3.5 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
                           {log.parent_phone || log.recipient_phone || "—"}
                         </td>
-                        <td className="p-3.5 uppercase font-bold text-[10px] text-[#65a30d] dark:text-[#a7d96b] whitespace-nowrap">
+                        <td className="p-3.5 uppercase font-bold text-[10px] text-[#0e7490] dark:text-[#22d3ee] whitespace-nowrap">
                           {log.channel}
                         </td>
                         <td
@@ -868,7 +868,7 @@ export default function AlertSettingsPage() {
                     type="button"
                     onClick={handleSendTest}
                     disabled={testLoading}
-                    className="rounded-xl bg-[#a7d96b] px-5 py-2 text-xs font-bold text-slate-950 shadow-md shadow-[#a7d96b]/25 hover:bg-[#95c956] transition cursor-pointer"
+                    className="rounded-xl bg-[#0891b2] px-5 py-2 text-xs font-bold text-white shadow-md shadow-[#0891b2]/25 hover:bg-[#0e7490] transition cursor-pointer"
                   >
                     {testLoading ? "Sending..." : "Send Test Now"}
                   </button>

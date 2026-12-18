@@ -67,7 +67,7 @@ const CustomSelect = ({
           error
             ? "border-red-500"
             : isOpen
-            ? "border-[#a7d96b] ring-1 ring-[#a7d96b]"
+            ? "border-[#0891b2] ring-1 ring-[#0891b2]"
             : "border-slate-300 dark:border-slate-700"
         }`}
       >
@@ -90,9 +90,9 @@ const CustomSelect = ({
                 onChange(opt.value);
                 setIsOpen(false);
               }}
-              className={`px-4 py-2.5 text-sm cursor-pointer transition-colors hover:bg-[#a7d96b]/15 hover:text-[#a7d96b] ${
+              className={`px-4 py-2.5 text-sm cursor-pointer transition-colors hover:bg-[#0891b2]/15 hover:text-[#0891b2] ${
                 value === opt.value
-                  ? "bg-[#a7d96b]/15 text-[#a7d96b] font-bold"
+                  ? "bg-[#0891b2]/15 text-[#0891b2] font-bold"
                   : "text-slate-700 dark:text-slate-200"
               }`}
             >
@@ -356,7 +356,7 @@ export default function StudentModal({
 
           {/* Photo & Biometrics Section */}
           <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-slate-100/70 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50">
-            <div className="relative h-24 w-24 shrink-0 rounded-2xl border-2 border-dashed border-[#a7d96b]/50 bg-white dark:bg-slate-900 overflow-hidden flex items-center justify-center shadow-inner">
+            <div className="relative h-24 w-24 shrink-0 rounded-2xl border-2 border-dashed border-[#0891b2]/50 bg-white dark:bg-slate-900 overflow-hidden flex items-center justify-center shadow-inner">
               {photoPreview ? (
                 <img
                   src={photoPreview}
@@ -369,7 +369,7 @@ export default function StudentModal({
             </div>
 
             <div className="flex-1 space-y-2 text-center sm:text-left">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#a7d96b] px-4 py-2 text-xs font-bold text-slate-950 shadow-md shadow-[#a7d96b]/25 hover:bg-[#95c956] transition">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0891b2] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#0891b2]/25 hover:bg-[#0e7490] transition">
                 <Upload size={14} />
                 <span>Upload Face Photo</span>
                 <input
@@ -389,7 +389,7 @@ export default function StudentModal({
               )}
               {faceDetectionStatus && (
                 <p className="text-xs font-semibold text-emerald-500 flex items-center gap-1.5">
-                  <CheckCircle2 size={13} className="text-[#a7d96b]" />
+                  <CheckCircle2 size={13} className="text-[#0891b2]" />
                   <span>{faceDetectionStatus}</span>
                 </p>
               )}
@@ -407,7 +407,7 @@ export default function StudentModal({
                 autoComplete="off"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
               />
               {errors.name && <p className="mt-1 text-xs text-rose-500">{errors.name}</p>}
             </div>
@@ -426,7 +426,7 @@ export default function StudentModal({
                 data-form-type="other"
                 value={form.roll}
                 onChange={(e) => setForm({ ...form, roll: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b] font-mono"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2] font-mono"
               />
               {errors.roll && <p className="mt-1 text-xs text-rose-500">{errors.roll}</p>}
             </div>
@@ -450,7 +450,7 @@ export default function StudentModal({
                   autoComplete="off"
                   value={customDept}
                   onChange={(e) => setCustomDept(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                  className="mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
                 />
               )}
             </div>
@@ -472,7 +472,7 @@ export default function StudentModal({
                   autoComplete="off"
                   value={customSem}
                   onChange={(e) => setCustomSem(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                  className="mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
                 />
               )}
             </div>
@@ -487,7 +487,7 @@ export default function StudentModal({
                 autoComplete="off"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
               />
             </div>
 
@@ -501,7 +501,7 @@ export default function StudentModal({
                 autoComplete="off"
                 value={form.parent_phone}
                 onChange={(e) => setForm({ ...form, parent_phone: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
               />
             </div>
 
@@ -515,7 +515,7 @@ export default function StudentModal({
                 autoComplete="off"
                 value={form.parent_name}
                 onChange={(e) => setForm({ ...form, parent_name: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
               />
             </div>
 
@@ -533,7 +533,7 @@ export default function StudentModal({
                 data-form-type="other"
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
               />
             </div>
           </div>
@@ -548,7 +548,7 @@ export default function StudentModal({
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-[#a7d96b] px-6 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-[#a7d96b]/25 transition hover:bg-[#95c956] active:scale-95"
+              className="rounded-xl bg-[#0891b2] px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#0891b2]/25 transition hover:bg-[#0e7490] active:scale-95"
             >
               {student ? "Update Student" : "Complete Registration"}
             </button>

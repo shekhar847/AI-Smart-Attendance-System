@@ -10,8 +10,8 @@ export default function HeroSection() {
   return (
     <div className="hidden lg:flex w-1/2 items-center justify-center px-8 relative">
       <div className="max-w-xl z-10">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#a7d96b]/30 bg-[#a7d96b]/10 px-4 py-1.5 text-xs font-bold text-[#a6d81e] dark:text-[#a7d96b] mb-6 backdrop-blur-md">
-          <Sparkles size={14} className="animate-spin text-[#a7d96b]" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#0891b2]/30 bg-[#0891b2]/10 px-4 py-1.5 text-xs font-bold text-[#0891b2] dark:text-[#22d3ee] mb-6 backdrop-blur-md">
+          <Sparkles size={14} className="animate-spin text-[#0891b2]" />
           Next-Gen AI Facial Telemetry v2.4
         </div>
 
@@ -25,7 +25,7 @@ export default function HeroSection() {
 
         <div className="mt-8 space-y-4">
           <div className="group flex items-center gap-4 rounded-2xl glass-card p-4 transition-all duration-300 hover:scale-[1.02] border border-white/40 dark:border-slate-800/80">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#a7d96b] to-[#8ec957] text-slate-950 font-black shadow-md shadow-[#a7d96b]/25">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0891b2] to-[#06b6d4] text-white font-black shadow-md shadow-[#0891b2]/25">
               <BrainCircuit size={24} />
             </div>
             <div>
@@ -39,7 +39,7 @@ export default function HeroSection() {
           </div>
 
           <div className="group flex items-center gap-4 rounded-2xl glass-card p-4 transition-all duration-300 hover:scale-[1.02] border border-white/40 dark:border-slate-800/80">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#a7d96b] to-[#84cc16] text-slate-950 font-black shadow-md shadow-[#a7d96b]/25">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0891b2] to-[#0891b2] text-white font-black shadow-md shadow-[#0891b2]/25">
               <ScanFace size={24} />
             </div>
             <div>
@@ -53,7 +53,7 @@ export default function HeroSection() {
           </div>
 
           <div className="group flex items-center gap-4 rounded-2xl glass-card p-4 transition-all duration-300 hover:scale-[1.02] border border-white/40 dark:border-slate-800/80">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#8ec957] to-[#65a30d] text-slate-950 font-black shadow-md shadow-[#a7d96b]/25">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#06b6d4] to-[#0e7490] text-white font-black shadow-md shadow-[#0891b2]/25">
               <BarChart3 size={24} />
             </div>
             <div>

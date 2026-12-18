@@ -128,7 +128,7 @@ export default function TeacherModal({
           </div>
 
           <div className="flex items-center gap-5 p-4 rounded-2xl bg-slate-100/70 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50">
-            <div className="relative h-20 w-20 shrink-0 rounded-2xl border-2 border-dashed border-[#a7d96b]/50 bg-white dark:bg-slate-900 overflow-hidden flex items-center justify-center">
+            <div className="relative h-20 w-20 shrink-0 rounded-2xl border-2 border-dashed border-[#0891b2]/50 bg-white dark:bg-slate-900 overflow-hidden flex items-center justify-center">
               {photoPreview ? (
                 <img
                   src={photoPreview}
@@ -141,7 +141,7 @@ export default function TeacherModal({
             </div>
 
             <div className="space-y-1">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#a7d96b] px-4 py-2 text-xs font-bold text-slate-950 shadow-md shadow-[#a7d96b]/25 hover:bg-[#95c956] transition">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0891b2] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#0891b2]/25 hover:bg-[#0e7490] transition">
                 <Upload size={14} />
                 <span>Upload Profile Photo</span>
                 <input
@@ -168,7 +168,7 @@ export default function TeacherModal({
                 autoComplete="off"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
               />
               {errors.name && <p className="mt-1 text-xs text-rose-500">{errors.name}</p>}
             </div>
@@ -185,7 +185,7 @@ export default function TeacherModal({
                 data-1p-ignore
                 value={form.employee_id}
                 onChange={(e) => setForm({ ...form, employee_id: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b] font-mono"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2] font-mono"
               />
               {errors.employee_id && (
                 <p className="mt-1 text-xs text-rose-500">{errors.employee_id}</p>
@@ -202,7 +202,7 @@ export default function TeacherModal({
                 autoComplete="off"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
               />
               {errors.email && <p className="mt-1 text-xs text-rose-500">{errors.email}</p>}
             </div>
@@ -217,7 +217,7 @@ export default function TeacherModal({
                 autoComplete="off"
                 value={form.department}
                 onChange={(e) => setForm({ ...form, department: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
               />
               {errors.department && (
                 <p className="mt-1 text-xs text-rose-500">{errors.department}</p>
@@ -234,7 +234,7 @@ export default function TeacherModal({
                 autoComplete="off"
                 value={form.designation}
                 onChange={(e) => setForm({ ...form, designation: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
               />
               {errors.designation && (
                 <p className="mt-1 text-xs text-rose-500">{errors.designation}</p>
@@ -253,7 +253,7 @@ export default function TeacherModal({
                 data-1p-ignore
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-[#0891b2]"
               />
             </div>
           </div>
@@ -268,7 +268,7 @@ export default function TeacherModal({
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-[#a7d96b] px-6 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-[#a7d96b]/25 transition hover:bg-[#95c956] active:scale-95"
+              className="rounded-xl bg-[#0891b2] px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#0891b2]/25 transition hover:bg-[#0e7490] active:scale-95"
             >
               Save Teacher
             </button>

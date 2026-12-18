@@ -65,7 +65,7 @@ export default function CameraModal({
       <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#0e1422] border border-slate-200 dark:border-slate-800 p-6 md:p-7 shadow-2xl animate-in zoom-in-95 duration-200">
         <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-200/60 dark:border-slate-800/60">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#a7d96b] text-slate-950 font-bold shadow-md shadow-[#a7d96b]/25">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0891b2] text-white font-bold shadow-md shadow-[#0891b2]/25">
               <CameraIcon size={20} />
             </div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
@@ -155,7 +155,7 @@ export default function CameraModal({
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-[#a7d96b] px-6 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-[#a7d96b]/25 transition hover:bg-[#95c956] active:scale-95"
+              className="rounded-xl bg-[#0891b2] px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#0891b2]/25 transition hover:bg-[#0e7490] active:scale-95"
             >
               Save Camera
             </button>

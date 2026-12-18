@@ -96,7 +96,7 @@ export default function CamerasPage() {
               setEditingCamera(null);
               setOpenModal(true);
             }}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#a7d96b] px-6 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-[#a7d96b]/25 transition hover:bg-[#95c956] active:scale-95"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0891b2] px-6 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#0891b2]/25 transition hover:bg-[#0e7490] active:scale-95"
           >
             <Plus size={16} />
             Register Camera

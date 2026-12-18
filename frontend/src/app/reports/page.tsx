@@ -176,7 +176,7 @@ export default function ReportsPage() {
             </button>
             <button
               onClick={exportPDF}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#a7d96b] px-5 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-[#a7d96b]/25 hover:bg-[#95c956] transition active:scale-95"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0891b2] px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#0891b2]/25 hover:bg-[#0e7490] transition active:scale-95"
             >
               <Download size={16} />
               Export PDF
@@ -313,7 +313,7 @@ export default function ReportsPage() {
 
               <button
                 onClick={handleFilterDateRange}
-                className="rounded-xl bg-[#a7d96b] px-4 py-1.5 text-xs font-bold text-slate-950 shadow-md shadow-[#a7d96b]/25 hover:bg-[#95c956] transition"
+                className="rounded-xl bg-[#0891b2] px-4 py-1.5 text-xs font-bold text-white shadow-md shadow-[#0891b2]/25 hover:bg-[#0e7490] transition"
               >
                 Apply Range
               </button>
