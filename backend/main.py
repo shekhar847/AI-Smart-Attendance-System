@@ -1,7 +1,7 @@
 import os
 import asyncio
 import logging
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -96,7 +96,7 @@ async def automated_cutoff_alert_scheduler():
 
     while True:
         try:
-            now = datetime.now()
+            now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
             today_date = now.date()
             current_time_str = now.strftime("%H:%M")
 
@@ -164,10 +164,10 @@ app.include_router(attendance_router)
 app.include_router(dashboard_router)
 app.include_router(report_router)
 app.include_router(auth_router)
-from app.routes.admin_route import router as admin_router
-from app.routes.alert_routes import router as alert_router
 from app.routes.behavioral_routes import router as behavioral_router
 
+app.include_router(admin_router)
+app.include_router(alert_router)
 app.include_router(report_filter_route.router)
 app.include_router(monthly_report_route.router)
 app.include_router(best_student_route.router)

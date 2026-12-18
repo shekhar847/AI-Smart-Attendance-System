@@ -127,7 +127,9 @@ export default function AlertSettingsPage() {
         channel: testChannel,
         message: testCustomMsg || undefined,
       });
-      setTestResult(res.data?.message || "Test dispatched successfully!");
+      const statusStr = res.data?.status || "SENT";
+      const detailStr = res.data?.detail || res.data?.message || "Test dispatched successfully!";
+      setTestResult(`[${statusStr}] ${detailStr}`);
     } catch (err: any) {
       setTestResult("Test failed: " + (err.response?.data?.detail || err.message));
     } finally {
@@ -135,11 +137,13 @@ export default function AlertSettingsPage() {
     }
   };
 
-  const filteredLogs = logs.filter(
-    (l) =>
+  const filteredLogs = logs.filter((l) => {
+    const phone = l.parent_phone || l.recipient_phone || "";
+    return (
       l.student_name?.toLowerCase().includes(searchFilter.toLowerCase()) ||
-      l.recipient_phone?.includes(searchFilter)
-  );
+      phone.includes(searchFilter)
+    );
+  });
 
   return (
     <ProtectedRoute allowedRoles={["admin", "teacher"]}>
@@ -263,46 +267,73 @@ export default function AlertSettingsPage() {
               <Key size={18} className="text-amber-500" /> Gateway Credentials
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              API tokens required when using active cloud providers. If using simulator, mock tokens are auto-generated.
+              {settings.provider === "mock"
+                ? "Local Simulator is active — test alerts are logged locally without sending real SMS."
+                : settings.provider === "fast2sms"
+                ? "Enter your Fast2SMS API Authorization Key to send real Indian SMS alerts."
+                : "Enter your Twilio Account SID (starts with AC...), Auth Token, and Twilio Phone Number."}
             </p>
 
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Account SID / College ID
-              </label>
-              <input
-                type="text"
-                placeholder="ACXXXXXXXXXXXXXXXXX"
-                value={settings.account_sid || ""}
-                onChange={(e) => setSettings({ ...settings, account_sid: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
-              />
-            </div>
+            {settings.provider === "fast2sms" ? (
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  Fast2SMS API Key
+                </label>
+                <input
+                  type="password"
+                  name="fast2sms_api_key"
+                  autoComplete="new-password"
+                  value={settings.api_key || ""}
+                  onChange={(e) => setSettings({ ...settings, api_key: e.target.value })}
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                />
+              </div>
+            ) : (
+              <>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Account SID
+                  </label>
+                  <input
+                    type="text"
+                    name="gateway_account_sid"
+                    autoComplete="off"
+                    placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                    value={settings.account_sid || ""}
+                    onChange={(e) => setSettings({ ...settings, account_sid: e.target.value })}
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                  />
+                </div>
 
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Auth Token / Secret
-              </label>
-              <input
-                type="password"
-                placeholder="••••••••••••••••"
-                value={settings.auth_token || ""}
-                onChange={(e) => setSettings({ ...settings, auth_token: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
-              />
-            </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Auth Token / Secret
+                  </label>
+                  <input
+                    type="password"
+                    name="gateway_auth_token"
+                    autoComplete="new-password"
+                    value={settings.auth_token || ""}
+                    onChange={(e) => setSettings({ ...settings, auth_token: e.target.value })}
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                  />
+                </div>
 
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Sender Number / Header
-              </label>
-              <input
-                type="text"
-                value={settings.from_number || ""}
-                onChange={(e) => setSettings({ ...settings, from_number: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
-              />
-            </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Sender Number / Header
+                  </label>
+                  <input
+                    type="text"
+                    name="gateway_from_number"
+                    autoComplete="off"
+                    value={settings.from_number || ""}
+                    onChange={(e) => setSettings({ ...settings, from_number: e.target.value })}
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                  />
+                </div>
+              </>
+            )}
           </div>
         </form>
 
@@ -352,7 +383,7 @@ export default function AlertSettingsPage() {
                         {log.student_name || `Student #${log.student_id}`}
                       </td>
                       <td className="p-3.5 font-mono text-slate-600 dark:text-slate-300">
-                        {log.recipient_phone}
+                        {log.parent_phone || log.recipient_phone || "—"}
                       </td>
                       <td className="p-3.5 uppercase font-bold text-[10px] text-blue-500">
                         {log.channel}
@@ -363,7 +394,7 @@ export default function AlertSettingsPage() {
                       <td className="p-3.5 pr-6 text-right">
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
-                            log.status === "Sent"
+                            ["SENT", "SIMULATED"].includes((log.status || "").toUpperCase())
                               ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
                               : "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20"
                           }`}
@@ -443,7 +474,13 @@ export default function AlertSettingsPage() {
                 </div>
 
                 {testResult && (
-                  <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs font-bold text-blue-600 dark:text-cyan-400">
+                  <div
+                    className={`p-3 rounded-xl border text-xs font-bold ${
+                      testResult.startsWith("[FAILED]")
+                        ? "bg-rose-500/10 border-rose-500/20 text-rose-600 dark:text-rose-400"
+                        : "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400"
+                    }`}
+                  >
                     {testResult}
                   </div>
                 )}

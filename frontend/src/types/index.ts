@@ -60,10 +60,13 @@ export interface AlertLog {
   id: number;
   student_id: number;
   student_name?: string;
-  recipient_phone: string;
+  roll?: string;
+  parent_phone?: string;
+  recipient_phone?: string;
   message: string;
   channel: string;
-  status: "Sent" | "Failed" | "Pending";
+  status: string;
+  sent_at?: string;
   created_at?: string;
 }
 

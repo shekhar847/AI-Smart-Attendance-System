@@ -225,7 +225,7 @@ export default function StudentPortalPage() {
                     <div>
                       <p className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
                         <MessageSquare size={14} className="text-blue-500" />
-                        Dispatched via {log.channel?.toUpperCase()} to {log.recipient_phone}
+                        Dispatched via {log.channel?.toUpperCase()} to {log.parent_phone || log.recipient_phone}
                       </p>
                       <p className="mt-1 text-slate-600 dark:text-slate-300">
                         {log.message}
@@ -233,7 +233,7 @@ export default function StudentPortalPage() {
                     </div>
                     <span
                       className={`self-start sm:self-auto rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                        log.status === "Sent"
+                        ["SENT", "SIMULATED"].includes((log.status || "").toUpperCase())
                           ? "bg-emerald-500/10 text-emerald-600 border border-emerald-500/20"
                           : "bg-rose-500/10 text-rose-600 border border-rose-500/20"
                       }`}
