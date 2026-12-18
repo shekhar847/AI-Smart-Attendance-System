@@ -27,6 +27,7 @@ import {
   getAlertSettings,
   updateAlertSettings,
   triggerAlertsNow,
+  cronTickAlerts,
   testSendAlert,
   getAlertLogs,
 } from "../../api/alertApi";
@@ -110,6 +111,14 @@ export default function AlertSettingsPage() {
 
   useEffect(() => {
     fetchData();
+    const interval = setInterval(async () => {
+      try {
+        await cronTickAlerts().catch(() => {});
+        const logsRes = await getAlertLogs();
+        if (logsRes.data) setLogs(logsRes.data);
+      } catch (_) {}
+    }, 15000);
+    return () => clearInterval(interval);
   }, []);
 
   const handleSave = async (e: React.FormEvent) => {
@@ -119,7 +128,18 @@ export default function AlertSettingsPage() {
     setErrorMsg("");
     try {
       await updateAlertSettings(settings);
-      setSuccessMsg("Settings saved successfully!");
+      let msg = "Settings saved successfully!";
+      if (settings.enabled) {
+        try {
+          const tickRes = await cronTickAlerts();
+          if (tickRes.data?.alerts_sent > 0) {
+            msg = `Settings saved & ${tickRes.data.alerts_sent} absent alert(s) dispatched immediately!`;
+          }
+          const logsRes = await getAlertLogs();
+          if (logsRes.data) setLogs(logsRes.data);
+        } catch (_) {}
+      }
+      setSuccessMsg(msg);
     } catch (err: any) {
       setErrorMsg(
         "Failed to save settings: " +

@@ -255,7 +255,27 @@ async def send_message(
     )
 
 
-async def check_and_trigger_absent_alerts(db: Session, target_date: date = None) -> dict:
+def should_trigger_auto_alerts(cutoff_time: str, now_ist: datetime = None) -> bool:
+    """Return True if current IST time is within 0..180 minutes after cutoff_time."""
+    if not cutoff_time or ":" not in cutoff_time:
+        return False
+    try:
+        parts = cutoff_time.strip().split(":")
+        cutoff_minutes = int(parts[0]) * 60 + int(parts[1])
+    except (ValueError, IndexError):
+        return False
+
+    now = now_ist or datetime.now(IST)
+    now_minutes = now.hour * 60 + now.minute
+    diff = now_minutes - cutoff_minutes
+    return 0 <= diff <= 180
+
+
+async def check_and_trigger_absent_alerts(
+    db: Session,
+    target_date: date = None,
+    skip_failed_today: bool = False,
+) -> dict:
     """
     Checks attendance records for target_date (default today IST).
     Identifies absent students and sends parent alerts via SMS, WhatsApp, or Email.
@@ -308,10 +328,12 @@ async def check_and_trigger_absent_alerts(db: Session, target_date: date = None)
                 AlertLog.student_id == student.id,
                 AlertLog.sent_at >= datetime.combine(target_date, datetime.min.time()),
             )
+            .order_by(AlertLog.sent_at.desc())
             .first()
         )
 
-        if existing_log and existing_log.status in ["SENT", "SIMULATED"]:
+        skip_statuses = ["SENT", "SIMULATED", "FAILED"] if skip_failed_today else ["SENT", "SIMULATED"]
+        if existing_log and existing_log.status in skip_statuses:
             skipped_count += 1
             continue
 
@@ -344,7 +366,7 @@ async def check_and_trigger_absent_alerts(db: Session, target_date: date = None)
             channel=provider,
             status=status,
             message=message_body if status != "FAILED" else f"[{info}] {message_body}",
-            sent_at=datetime.utcnow(),
+            sent_at=datetime.now(IST).replace(tzinfo=None),
         )
         db.add(alert_log)
 
@@ -372,3 +394,24 @@ async def check_and_trigger_absent_alerts(db: Session, target_date: date = None)
         "failed": failed_count,
         "message": f"Absent check complete ({date_str}): {sent_count} dispatched, {failed_count} failed, {skipped_count} already sent.",
     }
+
+
+async def run_scheduled_alert_check(db: Session) -> dict:
+    """Checks whether cutoff_time has been reached today in IST and dispatches pending absent alerts."""
+    now_ist = datetime.now(IST)
+    setting = get_or_create_settings(db)
+    if not setting.enabled:
+        return {"status": "skipped", "reason": "disabled"}
+
+    if not should_trigger_auto_alerts(setting.cutoff_time, now_ist):
+        return {
+            "status": "waiting",
+            "now_ist": now_ist.strftime("%H:%M"),
+            "cutoff_time": setting.cutoff_time,
+        }
+
+    return await check_and_trigger_absent_alerts(
+        db,
+        target_date=now_ist.date(),
+        skip_failed_today=True,
+    )

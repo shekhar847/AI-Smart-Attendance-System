@@ -68,7 +68,7 @@ from app.routes import best_student_route
 from app.routes.cameras_routes import router as camera_router
 from app.routes.notification_routes import router as notification_router
 
-from app.services.alert_service import get_or_create_settings, check_and_trigger_absent_alerts
+from app.services.alert_service import get_or_create_settings, run_scheduled_alert_check
 
 
 # =========================================================
@@ -88,35 +88,24 @@ app = FastAPI(
 
 async def automated_cutoff_alert_scheduler():
     """
-    Background worker that runs continuously and checks if local time matches configured cutoff time (e.g. 09:00).
-    When matched, triggers automated parent SMS / WhatsApp alerts for absent students.
+    Background worker that checks IST time every 15 seconds. Once configured cutoff_time
+    (e.g. 09:20) is reached or passed, automatically sends alerts for any absent student
+    who has not yet been notified today.
     """
-    logger.info("[SCHEDULER] Automated Parent Alert Scheduler started.")
-    last_triggered_date = None
+    logger.info("[SCHEDULER] Automated Parent Alert Scheduler started (15s IST check).")
 
     while True:
+        db = SessionLocal()
         try:
-            now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
-            today_date = now.date()
-            current_time_str = now.strftime("%H:%M")
+            result = await run_scheduled_alert_check(db)
+            if result.get("alerts_sent") or result.get("failed"):
+                logger.info(f"[SCHEDULER] Auto-Dispatch Result: {result}")
+        except Exception as ex:
+            logger.error(f"[SCHEDULER ERROR] Failed to check/trigger parent alerts: {ex}")
+        finally:
+            db.close()
 
-            if last_triggered_date != today_date:
-                db = SessionLocal()
-                try:
-                    setting = get_or_create_settings(db)
-                    if setting.enabled and setting.cutoff_time == current_time_str:
-                        logger.info(f"[SCHEDULER] Cutoff time {current_time_str} reached! Triggering automated parent alerts...")
-                        result = await check_and_trigger_absent_alerts(db)
-                        logger.info(f"[SCHEDULER] Alert Trigger Result: {result}")
-                        last_triggered_date = today_date
-                except Exception as ex:
-                    logger.error(f"[SCHEDULER ERROR] Failed to check/trigger parent alerts: {ex}")
-                finally:
-                    db.close()
-        except Exception as e:
-            logger.error(f"[SCHEDULER LOOP ERROR] {e}")
-
-        await asyncio.sleep(45)  # Check every 45 seconds
+        await asyncio.sleep(15)
 
 
 @app.on_event("startup")

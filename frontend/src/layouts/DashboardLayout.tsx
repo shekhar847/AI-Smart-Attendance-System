@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
 import Footer from "../components/Footer";
+import { cronTickAlerts } from "../api/alertApi";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -11,6 +12,18 @@ interface DashboardLayoutProps {
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    const role = localStorage.getItem("user_role");
+    if (role !== "admin" && role !== "teacher") return;
+
+    const tick = () => {
+      cronTickAlerts().catch(() => {});
+    };
+    tick();
+    const interval = setInterval(tick, 60000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="relative flex min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-300 overflow-x-clip">

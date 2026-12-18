@@ -8,7 +8,8 @@ from app.schemas.alert_schema import AlertSettingSchema, TestAlertSchema, AlertL
 from app.services.alert_service import (
     get_or_create_settings,
     check_and_trigger_absent_alerts,
-    send_message
+    run_scheduled_alert_check,
+    send_message,
 )
 from app.services.rbac_service import get_current_user, require_roles
 
@@ -66,10 +67,19 @@ async def trigger_alerts_now(
     user: dict = Depends(require_roles(["admin", "teacher"]))
 ):
     """
-    Manually check for absent students and dispatch parent SMS/WhatsApp alerts immediately.
+    Manually check for absent students and dispatch parent SMS/WhatsApp/Email alerts immediately.
     """
     result = await check_and_trigger_absent_alerts(db)
     return result
+
+
+@router.api_route("/cron-tick", methods=["GET", "POST"])
+async def cron_tick_alerts(db: Session = Depends(get_db)):
+    """
+    Lightweight endpoint for background heartbeats or external cron jobs (e.g. UptimeRobot)
+    to wake the server and immediately dispatch absent alerts once cutoff_time is reached.
+    """
+    return await run_scheduled_alert_check(db)
 
 
 @router.post("/test")

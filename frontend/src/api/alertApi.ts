@@ -10,6 +10,9 @@ export const updateAlertSettings = (data: Partial<AlertSettingsData>) =>
 export const triggerAlertsNow = () =>
   API.post("/alerts/trigger-now");
 
+export const cronTickAlerts = () =>
+  API.get("/alerts/cron-tick");
+
 export const testSendAlert = (data: {
   phone: string;
   channel: string;
