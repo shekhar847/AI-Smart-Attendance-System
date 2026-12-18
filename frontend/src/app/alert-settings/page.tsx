@@ -4,10 +4,7 @@ import { useState, useEffect } from "react";
 import {
   BellRing,
   Clock,
-  Send,
-  MessageSquare,
   Key,
-  Phone,
   CheckCircle2,
   AlertTriangle,
   Play,
@@ -16,12 +13,13 @@ import {
   Smartphone,
   ShieldCheck,
   X,
+  MessageSquare,
+  Send,
 } from "lucide-react";
 
 import ProtectedRoute from "../../components/ProtectedRoute";
 import DashboardLayout from "../../layouts/DashboardLayout";
 import PageTitle from "../../components/PageTitle";
-import Card from "../../components/Card";
 import Button from "../../components/Button";
 
 import {
@@ -32,6 +30,24 @@ import {
   getAlertLogs,
 } from "../../api/alertApi";
 import { AlertSettingsData, AlertLog } from "../../types";
+
+const PROVIDER_OPTIONS = [
+  {
+    id: "mock",
+    title: "Demo Simulator",
+    desc: "Test logs only (no real SMS)",
+  },
+  {
+    id: "twilio",
+    title: "Twilio Cloud",
+    desc: "Real SMS & WhatsApp",
+  },
+  {
+    id: "fast2sms",
+    title: "Fast2SMS",
+    desc: "Indian SMS Gateway",
+  },
+];
 
 export default function AlertSettingsPage() {
   const [settings, setSettings] = useState<AlertSettingsData>({
@@ -57,7 +73,7 @@ export default function AlertSettingsPage() {
   // Test Modal
   const [showTestModal, setShowTestModal] = useState(false);
   const [testPhone, setTestPhone] = useState("");
-  const [testChannel, setTestChannel] = useState("whatsapp");
+  const [testChannel, setTestChannel] = useState("sms");
   const [testCustomMsg, setTestCustomMsg] = useState("");
   const [testLoading, setTestLoading] = useState(false);
   const [testResult, setTestResult] = useState<string | null>(null);
@@ -74,7 +90,7 @@ export default function AlertSettingsPage() {
       if (logsRes.data) setLogs(logsRes.data || []);
     } catch (err: any) {
       console.error(err);
-      setErrorMsg("Failed to load alert system parameters");
+      setErrorMsg("Failed to load alert settings.");
     } finally {
       setLoading(false);
     }
@@ -91,24 +107,35 @@ export default function AlertSettingsPage() {
     setErrorMsg("");
     try {
       await updateAlertSettings(settings);
-      setSuccessMsg("Alert dispatch configuration saved successfully!");
+      setSuccessMsg("Settings saved successfully!");
     } catch (err: any) {
-      setErrorMsg("Failed to update settings: " + (err.response?.data?.detail || err.message));
+      setErrorMsg(
+        "Failed to save settings: " +
+          (err.response?.data?.detail || err.message)
+      );
     } finally {
       setSaving(false);
     }
   };
 
   const handleTriggerNow = async () => {
-    if (!confirm("Trigger real-time absence verification check and send alerts to parents?"))
+    if (
+      !confirm(
+        "Check today's attendance and send alerts to all absent students' parents?"
+      )
+    )
       return;
     setTriggering(true);
+    setSuccessMsg("");
+    setErrorMsg("");
     try {
       const res = await triggerAlertsNow();
-      alert(res.data?.message || "Trigger completed!");
-      fetchData();
+      setSuccessMsg(res.data?.message || "Absence check completed!");
+      await fetchData();
     } catch (err: any) {
-      alert("Trigger failed: " + (err.response?.data?.detail || err.message));
+      setErrorMsg(
+        "Trigger failed: " + (err.response?.data?.detail || err.message)
+      );
     } finally {
       setTriggering(false);
     }
@@ -116,7 +143,7 @@ export default function AlertSettingsPage() {
 
   const handleSendTest = async () => {
     if (!testPhone.trim()) {
-      alert("Please provide a destination phone number");
+      setTestResult("[FAILED] Please enter a recipient phone number.");
       return;
     }
     setTestLoading(true);
@@ -128,14 +155,17 @@ export default function AlertSettingsPage() {
         message: testCustomMsg || undefined,
       });
       const statusStr = res.data?.status || "SENT";
-      const detailStr = res.data?.detail || res.data?.message || "Test dispatched successfully!";
+      const detailStr =
+        res.data?.detail || res.data?.message || "Test dispatched!";
       setTestResult(`[${statusStr}] ${detailStr}`);
       try {
         const logsRes = await getAlertLogs();
         if (logsRes.data) setLogs(logsRes.data);
       } catch (_) {}
     } catch (err: any) {
-      setTestResult("Test failed: " + (err.response?.data?.detail || err.message));
+      setTestResult(
+        "[FAILED] " + (err.response?.data?.detail || err.message)
+      );
     } finally {
       setTestLoading(false);
     }
@@ -149,222 +179,376 @@ export default function AlertSettingsPage() {
     );
   });
 
+  const sentCount = logs.filter((l) =>
+    ["SENT", "SIMULATED"].includes((l.status || "").toUpperCase())
+  ).length;
+  const failedCount = logs.filter(
+    (l) => (l.status || "").toUpperCase() === "FAILED"
+  ).length;
+
+  const activeProviderLabel =
+    PROVIDER_OPTIONS.find((p) => p.id === settings.provider)?.title ||
+    "Demo Simulator";
+
   return (
     <ProtectedRoute allowedRoles={["admin", "teacher"]}>
       <DashboardLayout>
         <PageTitle
-          title="Parent Alert Dispatch Center"
-          subtitle="Configure automated SMS & WhatsApp notification triggers for absent students"
+          title="Parent Alerts & SMS"
+          subtitle="Send automatic SMS or WhatsApp alerts to parents when a student is absent"
         >
           <div className="flex flex-wrap items-center gap-3">
             <button
-              onClick={() => setShowTestModal(true)}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition"
+              type="button"
+              onClick={() => {
+                setTestResult(null);
+                setShowTestModal(true);
+              }}
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition cursor-pointer"
             >
-              <Smartphone size={16} className="text-cyan-500" />
-              Test Dispatch
+              <Smartphone size={15} className="text-[#65a30d] dark:text-[#a7d96b]" />
+              Send Test SMS
             </button>
             <button
+              type="button"
               onClick={handleTriggerNow}
               disabled={triggering}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#a7d96b] px-5 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-[#a7d96b]/25 hover:bg-[#95c956] transition active:scale-95"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#a7d96b] px-5 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-[#a7d96b]/25 hover:bg-[#95c956] transition active:scale-95 disabled:opacity-60 cursor-pointer"
             >
-              <Play size={16} />
-              {triggering ? "Checking Absent..." : "Trigger Alerts Now"}
+              <Play size={15} />
+              {triggering ? "Checking Absent..." : "Notify Absent Now"}
             </button>
           </div>
         </PageTitle>
 
+        {/* Status Banners */}
         {successMsg && (
           <div className="mb-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 p-4 text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
-            <CheckCircle2 size={18} />
+            <CheckCircle2 size={18} className="shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}
 
         {errorMsg && (
           <div className="mb-6 rounded-2xl bg-rose-500/10 border border-rose-500/20 p-4 text-xs font-bold text-rose-600 dark:text-rose-400 flex items-center gap-2">
-            <AlertTriangle size={18} />
+            <AlertTriangle size={18} className="shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
-        {/* Configuration Form */}
-        <form onSubmit={handleSave} className="grid gap-6 lg:grid-cols-3 mb-10">
-          <div className="lg:col-span-2 rounded-3xl glass-card border border-white/40 dark:border-slate-800 p-6 md:p-8 space-y-5">
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <BellRing size={20} className="text-blue-500" /> Automation Parameters
-            </h3>
-
-            <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-100/70 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50">
-              <div>
-                <p className="text-sm font-bold text-slate-900 dark:text-white">
-                  Automatic Daily Absence Trigger
-                </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Automatically check attendance status at cutoff time and dispatch notifications
-                </p>
-              </div>
-              <input
-                type="checkbox"
-                checked={settings.enabled}
-                onChange={(e) => setSettings({ ...settings, enabled: e.target.checked })}
-                className="h-5 w-5 rounded text-blue-600 focus:ring-blue-500"
-              />
+        {/* Quick Status Overview Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <div className="rounded-2xl glass-card border border-white/40 dark:border-slate-800/80 p-4 flex items-center gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#a7d96b]/15 text-[#65a30d] dark:text-[#a7d96b]">
+              <Clock size={18} />
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  Daily Cutoff Time
-                </label>
-                <input
-                  type="time"
-                  value={settings.cutoff_time}
-                  onChange={(e) => setSettings({ ...settings, cutoff_time: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-mono text-slate-800 dark:text-slate-100 outline-none focus:border-blue-600"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  Gateway Provider
-                </label>
-                <select
-                  value={settings.provider}
-                  onChange={(e) => setSettings({ ...settings, provider: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-blue-600"
-                >
-                  <option value="mock">Local Simulator (Mock Logger)</option>
-                  <option value="twilio">Twilio Cloud (SMS / WhatsApp)</option>
-                  <option value="fast2sms">Fast2SMS Gateway</option>
-                </select>
-              </div>
-            </div>
-
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Message Template
-              </label>
-              <textarea
-                rows={3}
-                value={settings.message_template}
-                onChange={(e) =>
-                  setSettings({ ...settings, message_template: e.target.value })
-                }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-blue-600 leading-relaxed font-sans"
-              />
-              <p className="mt-1 text-[11px] text-slate-400">
-                Available tags: <code className="text-blue-500">&#123;student_name&#125;</code>, <code className="text-blue-500">&#123;roll&#125;</code>, <code className="text-blue-500">&#123;date&#125;</code>
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                Daily Auto-Check
               </p>
-            </div>
-
-            <div className="pt-2 flex justify-end">
-              <Button type="submit" disabled={saving} className="w-auto px-8">
-                {saving ? "Saving Changes..." : "Save Configuration"}
-              </Button>
+              <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+                {settings.enabled ? `On • ${settings.cutoff_time}` : "Paused"}
+              </p>
             </div>
           </div>
 
-          <div className="rounded-3xl glass-card border border-white/40 dark:border-slate-800 p-6 md:p-8 space-y-4">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Key size={18} className="text-amber-500" /> Gateway Credentials
-            </h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              {settings.provider === "mock"
-                ? "Local Simulator is active — test alerts are logged locally without sending real SMS."
-                : settings.provider === "fast2sms"
-                ? "Enter your Fast2SMS API Authorization Key to send real Indian SMS alerts."
-                : "Enter your Twilio Account SID (starts with AC...), Auth Token, and Twilio Phone Number."}
-            </p>
+          <div className="rounded-2xl glass-card border border-white/40 dark:border-slate-800/80 p-4 flex items-center gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <Send size={18} />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                Active Gateway
+              </p>
+              <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+                {activeProviderLabel}
+              </p>
+            </div>
+          </div>
 
-            {settings.provider === "fast2sms" ? (
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  Fast2SMS API Key
-                </label>
+          <div className="rounded-2xl glass-card border border-white/40 dark:border-slate-800/80 p-4 flex items-center gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              <MessageSquare size={18} />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                Messages Logged
+              </p>
+              <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+                {sentCount} Sent{" "}
+                {failedCount > 0 && (
+                  <span className="text-rose-500 font-bold">
+                    • {failedCount} Failed
+                  </span>
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Unified Configuration Form */}
+        <form
+          onSubmit={handleSave}
+          className="rounded-3xl glass-card border border-white/40 dark:border-slate-800/80 p-6 md:p-8 mb-8 space-y-6"
+        >
+          {/* Step 1: Mode & Schedule */}
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="flex items-center justify-between gap-4 rounded-2xl bg-slate-100/70 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60 p-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#a7d96b] text-slate-950">
+                    <BellRing size={17} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-slate-900 dark:text-white">
+                      Automatic Daily Absence Alert
+                    </p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Automatically message parents of absent students at cutoff time
+                    </p>
+                  </div>
+                </div>
                 <input
-                  type="password"
-                  name="fast2sms_api_key"
-                  autoComplete="new-password"
-                  value={settings.api_key || ""}
-                  onChange={(e) => setSettings({ ...settings, api_key: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                  type="checkbox"
+                  checked={settings.enabled}
+                  onChange={(e) =>
+                    setSettings({ ...settings, enabled: e.target.checked })
+                  }
+                  className="h-5 w-5 rounded accent-[#a7d96b] cursor-pointer"
                 />
               </div>
-            ) : (
-              <>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {PROVIDER_OPTIONS.map((opt) => {
+                  const selected = settings.provider === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() =>
+                        setSettings({ ...settings, provider: opt.id })
+                      }
+                      className={`rounded-2xl border p-3.5 text-left transition cursor-pointer ${
+                        selected
+                          ? "border-[#a7d96b] bg-[#a7d96b]/15 shadow-sm"
+                          : "border-slate-200 dark:border-slate-700/80 bg-white/60 dark:bg-slate-800/40 hover:border-slate-300 dark:hover:border-slate-600"
+                      }`}
+                    >
+                      <p className="text-xs font-extrabold text-slate-900 dark:text-white">
+                        {opt.title}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                        {opt.desc}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Account SID
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Daily Cutoff Time
                   </label>
                   <input
-                    type="text"
-                    name="gateway_account_sid"
-                    autoComplete="off"
-                    placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-                    value={settings.account_sid || ""}
-                    onChange={(e) => setSettings({ ...settings, account_sid: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                    type="time"
+                    value={settings.cutoff_time}
+                    onChange={(e) =>
+                      setSettings({ ...settings, cutoff_time: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b]"
                   />
                 </div>
 
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Auth Token / Secret
+                <div className="sm:col-span-2">
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Alert Message Template
                   </label>
-                  <input
-                    type="password"
-                    name="gateway_auth_token"
-                    autoComplete="new-password"
-                    value={settings.auth_token || ""}
-                    onChange={(e) => setSettings({ ...settings, auth_token: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                  <textarea
+                    rows={2}
+                    value={settings.message_template}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        message_template: e.target.value,
+                      })
+                    }
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-3 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-[#a7d96b] leading-relaxed"
                   />
+                  <p className="mt-1 text-[11px] text-slate-400">
+                    Tags:{" "}
+                    <code className="text-[#65a30d] dark:text-[#a7d96b]">
+                      {"{student_name}"}
+                    </code>{" "}
+                    <code className="text-[#65a30d] dark:text-[#a7d96b]">
+                      {"{roll}"}
+                    </code>{" "}
+                    <code className="text-[#65a30d] dark:text-[#a7d96b]">
+                      {"{date}"}
+                    </code>
+                  </p>
                 </div>
+              </div>
+            </div>
 
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Sender Number / Header
-                  </label>
-                  <input
-                    type="text"
-                    name="gateway_from_number"
-                    autoComplete="off"
-                    value={settings.from_number || ""}
-                    onChange={(e) => setSettings({ ...settings, from_number: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
-                  />
+            {/* Step 2: Provider Credentials (Only shown when real gateway selected) */}
+            <div className="lg:col-span-5 rounded-2xl bg-slate-100/60 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/60 p-5 flex flex-col justify-between">
+              {settings.provider === "mock" ? (
+                <div className="flex flex-col items-start justify-center h-full space-y-3 py-4">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                    <ShieldCheck size={20} />
+                  </div>
+                  <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    Demo Simulator Active
+                  </h4>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    No API keys or SMS account required. Clicking{" "}
+                    <strong>Send Test SMS</strong> or{" "}
+                    <strong>Notify Absent Now</strong> records simulated alerts in
+                    the table below.
+                  </p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Want real messages on a phone? Select{" "}
+                    <strong>Twilio Cloud</strong> or <strong>Fast2SMS</strong> on
+                    the left.
+                  </p>
                 </div>
-              </>
-            )}
+              ) : settings.provider === "fast2sms" ? (
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <Key size={16} className="text-amber-500" />
+                    <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                      Fast2SMS Credentials
+                    </h4>
+                  </div>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Paste your Fast2SMS API Authorization Key below, then click
+                    Save Settings.
+                  </p>
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Fast2SMS API Key
+                    </label>
+                    <input
+                      type="password"
+                      name="fast2sms_api_key"
+                      autoComplete="new-password"
+                      value={settings.api_key || ""}
+                      onChange={(e) =>
+                        setSettings({ ...settings, api_key: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-3.5">
+                  <div className="flex items-center gap-2">
+                    <Key size={16} className="text-amber-500" />
+                    <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                      Twilio Credentials
+                    </h4>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Account SID (starts with AC...)
+                    </label>
+                    <input
+                      type="text"
+                      name="gateway_account_sid"
+                      autoComplete="off"
+                      value={settings.account_sid || ""}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          account_sid: e.target.value,
+                        })
+                      }
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Auth Token
+                    </label>
+                    <input
+                      type="password"
+                      name="gateway_auth_token"
+                      autoComplete="new-password"
+                      value={settings.auth_token || ""}
+                      onChange={(e) =>
+                        setSettings({ ...settings, auth_token: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Twilio Sender Number (e.g. +14155238886)
+                    </label>
+                    <input
+                      type="text"
+                      name="gateway_from_number"
+                      autoComplete="off"
+                      value={settings.from_number || ""}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          from_number: e.target.value,
+                        })
+                      }
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-100 outline-none"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex justify-end">
+            <Button type="submit" disabled={saving} className="sm:w-auto px-8">
+              {saving ? "Saving Settings..." : "Save Settings"}
+            </Button>
           </div>
         </form>
 
-        {/* Logs Table */}
-        <div className="rounded-3xl glass-card border border-white/40 dark:border-slate-800 p-6 md:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        {/* Dispatch History Table */}
+        <div className="rounded-3xl glass-card border border-white/40 dark:border-slate-800/80 p-6 md:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
             <div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                Dispatch History & Audit Trail
+              <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                Sent Alert History
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Logs of every SMS and WhatsApp message sent to guardians
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Track every SMS, WhatsApp, or simulated alert sent from the system
               </p>
             </div>
 
-            <div className="relative w-full sm:w-72">
-              <Search
-                size={16}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-              />
-              <input
-                type="text"
-                placeholder="Filter logs by student or phone..."
-                value={searchFilter}
-                onChange={(e) => setSearchFilter(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2 pl-9 pr-4 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 outline-none focus:border-blue-600"
-              />
+            <div className="flex items-center gap-2.5 w-full sm:w-auto">
+              <div className="relative flex-1 sm:w-64">
+                <Search
+                  size={15}
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                />
+                <input
+                  type="text"
+                  placeholder="Search student or phone..."
+                  value={searchFilter}
+                  onChange={(e) => setSearchFilter(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2 pl-9 pr-3 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 outline-none"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={fetchData}
+                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition cursor-pointer"
+                title="Refresh History"
+              >
+                <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
+              </button>
             </div>
           </div>
 
@@ -372,46 +556,62 @@ export default function AlertSettingsPage() {
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 dark:bg-slate-800/60 font-bold uppercase tracking-wider text-slate-400">
                 <tr>
-                  <th className="p-3.5 pl-6">Student</th>
-                  <th className="p-3.5">Guardian Phone</th>
+                  <th className="p-3.5 pl-6">Recipient</th>
+                  <th className="p-3.5">Phone</th>
                   <th className="p-3.5">Channel</th>
-                  <th className="p-3.5">Message Content</th>
+                  <th className="p-3.5">Message / Result</th>
                   <th className="p-3.5 pr-6 text-right">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
                 {filteredLogs.length > 0 ? (
-                  filteredLogs.map((log) => (
-                    <tr key={log.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
-                      <td className="p-3.5 pl-6 font-bold text-slate-900 dark:text-white">
-                        {log.student_name || `Student #${log.student_id}`}
-                      </td>
-                      <td className="p-3.5 font-mono text-slate-600 dark:text-slate-300">
-                        {log.parent_phone || log.recipient_phone || "—"}
-                      </td>
-                      <td className="p-3.5 uppercase font-bold text-[10px] text-blue-500">
-                        {log.channel}
-                      </td>
-                      <td className="p-3.5 text-slate-600 dark:text-slate-300 max-w-xs truncate">
-                        {log.message}
-                      </td>
-                      <td className="p-3.5 pr-6 text-right">
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
-                            ["SENT", "SIMULATED"].includes((log.status || "").toUpperCase())
-                              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
-                              : "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20"
-                          }`}
+                  filteredLogs.map((log) => {
+                    const upperStatus = (log.status || "").toUpperCase();
+                    const isSuccess = ["SENT", "SIMULATED"].includes(
+                      upperStatus
+                    );
+                    return (
+                      <tr
+                        key={log.id}
+                        className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40"
+                      >
+                        <td className="p-3.5 pl-6 font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                          {log.student_name || `Student #${log.student_id}`}
+                        </td>
+                        <td className="p-3.5 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                          {log.parent_phone || log.recipient_phone || "—"}
+                        </td>
+                        <td className="p-3.5 uppercase font-bold text-[10px] text-[#65a30d] dark:text-[#a7d96b] whitespace-nowrap">
+                          {log.channel}
+                        </td>
+                        <td
+                          className="p-3.5 text-slate-600 dark:text-slate-300 max-w-md truncate"
+                          title={log.message}
                         >
-                          {log.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))
+                          {log.message}
+                        </td>
+                        <td className="p-3.5 pr-6 text-right whitespace-nowrap">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
+                              isSuccess
+                                ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
+                                : "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20"
+                            }`}
+                          >
+                            {log.status}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })
                 ) : (
                   <tr>
-                    <td colSpan={5} className="p-8 text-center text-slate-400">
-                      No dispatch logs found.
+                    <td
+                      colSpan={5}
+                      className="p-8 text-center text-slate-400"
+                    >
+                      No alerts sent yet. Click &ldquo;Send Test SMS&rdquo; above to
+                      test.
                     </td>
                   </tr>
                 )}
@@ -420,15 +620,21 @@ export default function AlertSettingsPage() {
           </div>
         </div>
 
-        {/* Test Modal */}
+        {/* Test Notification Modal */}
         {showTestModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4">
             <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#0e1422] border border-slate-200 dark:border-slate-800 p-6 md:p-8 shadow-2xl animate-in zoom-in-95 duration-200">
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                  Send Test Notification
-                </h3>
+                <div>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                    Send Test Notification
+                  </h3>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Active Mode: {activeProviderLabel}
+                  </p>
+                </div>
                 <button
+                  type="button"
                   onClick={() => setShowTestModal(false)}
                   className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
@@ -443,7 +649,7 @@ export default function AlertSettingsPage() {
                   </label>
                   <input
                     type="tel"
-                    placeholder="+91 9876543210"
+                    placeholder="+919876543210"
                     value={testPhone}
                     onChange={(e) => setTestPhone(e.target.value)}
                     className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-xs text-slate-800 dark:text-slate-100 outline-none"
@@ -459,8 +665,8 @@ export default function AlertSettingsPage() {
                     onChange={(e) => setTestChannel(e.target.value)}
                     className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-xs text-slate-800 dark:text-slate-100 outline-none"
                   >
-                    <option value="whatsapp">WhatsApp Message</option>
                     <option value="sms">SMS Text</option>
+                    <option value="whatsapp">WhatsApp Message</option>
                   </select>
                 </div>
 
@@ -470,7 +676,6 @@ export default function AlertSettingsPage() {
                   </label>
                   <textarea
                     rows={2}
-                    placeholder="Test message..."
                     value={testCustomMsg}
                     onChange={(e) => setTestCustomMsg(e.target.value)}
                     className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-3 text-xs text-slate-800 dark:text-slate-100 outline-none"
@@ -495,15 +700,15 @@ export default function AlertSettingsPage() {
                     onClick={() => setShowTestModal(false)}
                     className="rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300"
                   >
-                    Cancel
+                    Close
                   </button>
                   <button
                     type="button"
                     onClick={handleSendTest}
                     disabled={testLoading}
-                    className="rounded-xl bg-[#a7d96b] px-5 py-2 text-xs font-bold text-slate-950 shadow-md shadow-[#a7d96b]/25 hover:bg-[#95c956] transition"
+                    className="rounded-xl bg-[#a7d96b] px-5 py-2 text-xs font-bold text-slate-950 shadow-md shadow-[#a7d96b]/25 hover:bg-[#95c956] transition cursor-pointer"
                   >
-                    {testLoading ? "Dispatching..." : "Send Test Now"}
+                    {testLoading ? "Sending..." : "Send Test Now"}
                   </button>
                 </div>
               </div>
