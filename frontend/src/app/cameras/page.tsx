@@ -36,6 +36,8 @@ export default function CamerasPage() {
   };
 
   useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("search");
+    if (q) setSearch(q);
     loadCameras();
   }, []);
 

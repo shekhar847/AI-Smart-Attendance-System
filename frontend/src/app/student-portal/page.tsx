@@ -117,7 +117,7 @@ export default function StudentPortalPage() {
               <div>
                 <p className="text-xs font-bold uppercase text-slate-400">Attendance</p>
                 <p className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">
-                  {summary.attendance_percentage || "100"}%
+                  {summary.attendance_percentage ?? 0}%
                 </p>
               </div>
             </div>
@@ -183,12 +183,12 @@ export default function StudentPortalPage() {
                         <td className="p-3.5 pr-6 text-right">
                           <span
                             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                              item.status === "Present"
+                              ["Present", "P", "CHECK-IN", "CHECK-OUT"].includes(item.status)
                                 ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
                                 : "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20"
                             }`}
                           >
-                            {item.status === "Present" ? (
+                            {["Present", "P", "CHECK-IN", "CHECK-OUT"].includes(item.status) ? (
                               <CheckCircle2 size={12} />
                             ) : (
                               <XCircle size={12} />

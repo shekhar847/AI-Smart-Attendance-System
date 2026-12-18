@@ -55,7 +55,7 @@ export default function ReportsPage() {
   const [monthly, setMonthly] = useState<MonthlyReportItem[]>([]);
   const [bestStudent, setBestStudent] = useState<any>(null);
 
-  const today = new Date().toISOString().split("T")[0];
+  const today = new Date().toLocaleDateString("en-CA");
   const [fromDate, setFromDate] = useState(today);
   const [toDate, setToDate] = useState(today);
   const [dateReport, setDateReport] = useState<any[]>([]);

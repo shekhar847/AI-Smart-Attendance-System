@@ -65,6 +65,8 @@ export default function StudentsPage() {
   };
 
   useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("search");
+    if (q) setSearch(q);
     loadStudents();
   }, []);
 

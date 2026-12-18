@@ -221,7 +221,7 @@ def student_attendance_history(
 
     present = len([
         x for x in history
-        if x.status == "Present"
+        if x.status in ["Present", "P", "CHECK-IN", "CHECK-OUT"]
     ])
 
     percentage = 0

@@ -1,23 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getStudents } from "../api/studentApi";
-import { getAttendance } from "../api/attendanceApi";
+import { getDashboard } from "../api/dashboardApi";
 import { Users, PieChart, UserCheck, UserX } from "lucide-react";
-import { Student, AttendanceRecord } from "../types";
+import { DashboardStats } from "../types";
 
 export default function AttendanceSummary() {
-  const [students, setStudents] = useState<Student[]>([]);
-  const [attendance, setAttendance] = useState<AttendanceRecord[]>([]);
+  const [stats, setStats] = useState<DashboardStats>({
+    students: 0,
+    teachers: 0,
+    present: 0,
+    absent: 0,
+  });
 
   const loadData = async () => {
     try {
-      const [studentRes, attendanceRes] = await Promise.all([
-        getStudents(),
-        getAttendance(),
-      ]);
-      setStudents(studentRes.data || []);
-      setAttendance(attendanceRes.data || []);
+      const res = await getDashboard();
+      if (res.data) {
+        setStats(res.data);
+      }
     } catch (err) {
       console.error(err);
     }
@@ -25,11 +26,13 @@ export default function AttendanceSummary() {
 
   useEffect(() => {
     loadData();
+    const interval = setInterval(loadData, 5000);
+    return () => clearInterval(interval);
   }, []);
 
-  const totalStudents = students.length;
-  const present = attendance.length;
-  const absent = Math.max(0, totalStudents - present);
+  const totalStudents = stats.students;
+  const present = stats.present;
+  const absent = Math.max(0, stats.absent);
 
   const percentage =
     totalStudents > 0

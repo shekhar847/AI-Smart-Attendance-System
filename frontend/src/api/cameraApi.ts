@@ -8,7 +8,7 @@ export const addCamera = (data: Partial<Camera>) =>
   API.post("/api/cameras/", data);
 
 export const updateCamera = (id: number | string, data: Partial<Camera>) =>
-  API.patch(`/api/cameras/${id}/`, data);
+  API.put(`/api/cameras/${id}`, data);
 
 export const deleteCamera = (id: number | string) =>
-  API.delete(`/api/cameras/${id}/`);
+  API.delete(`/api/cameras/${id}`);

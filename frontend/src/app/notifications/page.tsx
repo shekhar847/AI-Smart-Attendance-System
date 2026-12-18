@@ -16,9 +16,7 @@ import ProtectedRoute from "../../components/ProtectedRoute";
 import DashboardLayout from "../../layouts/DashboardLayout";
 import PageTitle from "../../components/PageTitle";
 import { NotificationItem } from "../../types";
-import { getBaseURL } from "../../api/client";
-
-const API_URL = getBaseURL();
+import API from "../../api/client";
 
 export default function NotificationsPage() {
   const router = useRouter();
@@ -33,42 +31,12 @@ export default function NotificationsPage() {
       setLoading(true);
       setError("");
 
-      const response = await fetch(`${API_URL}/notifications/`);
-      if (!response.ok) {
-        throw new Error("Failed to fetch notifications");
-      }
-
-      const data = await response.json();
-      setNotifications(Array.isArray(data) ? data : []);
-    } catch (err) {
+      const response = await API.get("/notifications/");
+      setNotifications(Array.isArray(response.data) ? response.data : []);
+    } catch (err: any) {
       console.error("Notification fetch error:", err);
-      // Fallback demo notifications
-      setNotifications([
-        {
-          id: 1,
-          title: "Attendance Marked",
-          message: "Real-time face recognition successfully registered for 42 students.",
-          time: "Just now",
-          read: false,
-          type: "attendance",
-        },
-        {
-          id: 2,
-          title: "Biometric Alert",
-          message: "Parent SMS notification sent for absent student #2101290.",
-          time: "15 min ago",
-          read: false,
-          type: "alert",
-        },
-        {
-          id: 3,
-          title: "System Telemetry Active",
-          message: "Camera Node Gate 1 operating normally.",
-          time: "1 hour ago",
-          read: true,
-          type: "system",
-        },
-      ]);
+      setError(err?.response?.data?.detail || "Unable to load notifications.");
+      setNotifications([]);
     } finally {
       setLoading(false);
     }
@@ -80,24 +48,22 @@ export default function NotificationsPage() {
 
   const markAsRead = async (id: number | string) => {
     try {
-      await fetch(`${API_URL}/notifications/${id}/read`, { method: "PUT" });
+      await API.put(`/notifications/${id}/read`);
       setNotifications((prev) =>
         prev.map((n) => (n.id === id ? { ...n, read: true } : n))
       );
-    } catch (_) {
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, read: true } : n))
-      );
+    } catch (err) {
+      console.error("Mark read failed:", err);
     }
   };
 
   const markAllRead = async () => {
     setMarkingAll(true);
     try {
-      await fetch(`${API_URL}/notifications/mark-all-read`, { method: "PUT" });
+      await API.put("/notifications/read-all");
       setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-    } catch (_) {
-      setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    } catch (err) {
+      console.error("Mark all read failed:", err);
     } finally {
       setMarkingAll(false);
     }
@@ -105,10 +71,10 @@ export default function NotificationsPage() {
 
   const deleteNotification = async (id: number | string) => {
     try {
-      await fetch(`${API_URL}/notifications/${id}`, { method: "DELETE" });
+      await API.delete(`/notifications/${id}`);
       setNotifications((prev) => prev.filter((n) => n.id !== id));
-    } catch (_) {
-      setNotifications((prev) => prev.filter((n) => n.id !== id));
+    } catch (err) {
+      console.error("Delete notification failed:", err);
     }
   };
 
