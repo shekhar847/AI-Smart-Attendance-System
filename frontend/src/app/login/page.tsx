@@ -54,6 +54,12 @@ export default function LoginPage() {
   // Wake up Render free-tier backend as soon as login page opens
   useEffect(() => {
     fetch(`${getBaseURL()}/health`).catch(() => {});
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("expired") === "1") {
+        setError("Session expired or server restarted. Please sign in again.");
+      }
+    }
   }, []);
 
   // Role state: "admin" | "teacher" | "student"

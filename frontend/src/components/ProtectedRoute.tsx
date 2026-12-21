@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { clearAuthStorage, isTokenExpired } from "../api/client";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -19,8 +20,9 @@ export default function ProtectedRoute({
     const token =
       localStorage.getItem("token") || localStorage.getItem("access_token");
 
-    if (!token) {
-      router.replace("/login");
+    if (!token || isTokenExpired(token)) {
+      clearAuthStorage();
+      router.replace(token ? "/login?expired=1" : "/login");
       return;
     }
 

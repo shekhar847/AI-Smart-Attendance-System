@@ -17,6 +17,31 @@ export const getBaseURL = (): string => {
   return DEFAULT_PUBLIC_BACKEND;
 };
 
+export const clearAuthStorage = (): void => {
+  if (typeof window === "undefined") return;
+  localStorage.removeItem("token");
+  localStorage.removeItem("access_token");
+  localStorage.removeItem("user_role");
+  localStorage.removeItem("user");
+};
+
+export const isTokenExpired = (token: string | null): boolean => {
+  if (!token) return true;
+  try {
+    const parts = token.split(".");
+    if (parts.length !== 3) return true;
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
+    const payload = JSON.parse(atob(padded));
+    if (typeof payload.exp === "number" && payload.exp * 1000 <= Date.now()) {
+      return true;
+    }
+    return false;
+  } catch {
+    return true;
+  }
+};
+
 const API: AxiosInstance = axios.create({
   baseURL: getBaseURL(),
   timeout: 65000,
@@ -45,9 +70,23 @@ API.interceptors.response.use(
   (response) => response,
   (error) => {
     if (typeof window !== "undefined") {
+      const status = error.response?.status;
+      const reqUrl = error.config?.url || "";
+      const isAuthLoginCall =
+        reqUrl.includes("/auth/login") ||
+        reqUrl.includes("/auth/teacher-login") ||
+        reqUrl.includes("/auth/student-login");
+
+      if (status === 401 && !isAuthLoginCall) {
+        clearAuthStorage();
+        if (!window.location.pathname.startsWith("/login")) {
+          window.location.href = "/login?expired=1";
+        }
+      }
+
       console.error(
         "API Error:",
-        error.response?.status,
+        status,
         error.response?.data || error.message
       );
     }
