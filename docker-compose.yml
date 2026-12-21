@@ -6,12 +6,17 @@ services:
     container_name: ai_attendance_db
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: sql123
-      MYSQL_DATABASE: ai_attendance
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-sql123}
+      MYSQL_DATABASE: ${DB_NAME:-ai_attendance}
     ports:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
   backend:
     build: ./backend
@@ -22,13 +27,18 @@ services:
     environment:
       - DB_HOST=db
       - DB_PORT=3306
-      - DB_USER=root
-      - DB_PASSWORD=sql123
-      - DB_NAME=ai_attendance
+      - DB_USER=${DB_USER:-root}
+      - DB_PASSWORD=${DB_PASSWORD:-sql123}
+      - DB_NAME=${DB_NAME:-ai_attendance}
+      - USE_SQLITE=${USE_SQLITE:-false}
       - AI_SERVICE_URL=http://ai-service:5000
+      - SECRET_KEY=${SECRET_KEY:-AI_SMART_ATTENDANCE_SECRET_KEY}
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
     depends_on:
-      - db
-      - ai-service
+      db:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
     volumes:
       - ./backend/uploads:/app/uploads
 
@@ -40,14 +50,14 @@ services:
       - "5000:5000"
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
     container_name: ai_attendance_frontend
     restart: always
     ports:
       - "3000:3000"
-    environment:
-      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
-      - VITE_API_BASE_URL=http://localhost:8000
     depends_on:
       - backend
 

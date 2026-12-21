@@ -1,10 +1,11 @@
+import os
 from datetime import datetime, timedelta
 from typing import List, Optional, Callable
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError, jwt
 
-SECRET_KEY = "AI_SMART_ATTENDANCE_SECRET_KEY"
+SECRET_KEY = os.getenv("SECRET_KEY", "AI_SMART_ATTENDANCE_SECRET_KEY")
 ALGORITHM = "HS256"
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login", auto_error=False)

@@ -117,6 +117,10 @@ async def on_startup():
 # CORS
 # =========================================================
 
+extra_origins = [
+    o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()
+]
+
 origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
@@ -124,12 +128,13 @@ origins = [
     "http://127.0.0.1:3000",
     "https://ai-smart-attendance-system-red.vercel.app",
     "https://ai-smart-attendance-system-iota.vercel.app",
+    *extra_origins,
 ]
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_origin_regex=os.getenv("CORS_ORIGIN_REGEX", r"https?://.*"),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

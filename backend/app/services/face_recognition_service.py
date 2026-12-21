@@ -58,7 +58,7 @@ def generate_face_encoding(image_path: str):
             resp = httpx.post(
                 f"{AI_SERVICE_URL}/extract-encoding",
                 files={"file": (os.path.basename(image_path), img_file, "image/jpeg")},
-                timeout=httpx.Timeout(75.0 if IS_REMOTE_AI_SERVICE else 5.0, connect=20.0 if IS_REMOTE_AI_SERVICE else 1.5)
+                timeout=httpx.Timeout(75.0 if IS_REMOTE_AI_SERVICE else 15.0, connect=20.0 if IS_REMOTE_AI_SERVICE else 5.0)
             )
         if resp.status_code == 400:
             return {"error": "no_face"}
@@ -146,7 +146,7 @@ def recognize_face(image_path: str, students, tolerance: float = 0.6):
                 f"{AI_SERVICE_URL}/recognize-face",
                 files={"file": (os.path.basename(image_path), img_file, "image/jpeg")},
                 data={"known_students_json": json.dumps(known_students), "tolerance": str(tolerance)},
-                timeout=httpx.Timeout(75.0 if IS_REMOTE_AI_SERVICE else 5.0, connect=20.0 if IS_REMOTE_AI_SERVICE else 1.5)
+                timeout=httpx.Timeout(75.0 if IS_REMOTE_AI_SERVICE else 15.0, connect=20.0 if IS_REMOTE_AI_SERVICE else 5.0)
             )
 
         if resp.status_code == 200:

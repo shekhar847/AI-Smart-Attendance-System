@@ -1,3 +1,4 @@
+import os
 import random
 from datetime import datetime, timedelta
 from typing import Optional
@@ -19,7 +20,7 @@ from app.schemas.admin_schema import (
 from app.services.auth_service import verify_password, hash_password
 from app.services.rbac_service import create_access_token
 
-SECRET_KEY = "AI_SMART_ATTENDANCE_SECRET_KEY"
+SECRET_KEY = os.getenv("SECRET_KEY", "AI_SMART_ATTENDANCE_SECRET_KEY")
 ALGORITHM = "HS256"
 
 # In-memory store for password reset OTP codes

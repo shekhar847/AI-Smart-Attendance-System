@@ -1,4 +1,5 @@
 import os
+import time
 import urllib.parse
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
@@ -39,21 +40,31 @@ def ensure_mysql_database():
         print(f"[WARNING] MySQL auto-database creation notice: {e}")
 
 if not USE_SQLITE:
-    ensure_mysql_database()
-    DATABASE_URL = (
-        f"mysql+pymysql://{DB_USER}:{encoded_password}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
-    )
-    try:
-        engine = create_engine(
-            DATABASE_URL,
-            echo=False,
-            pool_pre_ping=True,
-            pool_recycle=3600,
-        )
-        with engine.connect() as conn:
-            print(f"[INFO] Successfully connected to MySQL database: `{DB_NAME}`")
-    except Exception as e:
-        print(f"[WARNING] Could not connect to MySQL server ({e}). Falling back to SQLite.")
+    max_attempts = 5 if DB_HOST not in ("localhost", "127.0.0.1") else 1
+    engine = None
+    for attempt in range(1, max_attempts + 1):
+        try:
+            ensure_mysql_database()
+            DATABASE_URL = (
+                f"mysql+pymysql://{DB_USER}:{encoded_password}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+            )
+            candidate_engine = create_engine(
+                DATABASE_URL,
+                echo=False,
+                pool_pre_ping=True,
+                pool_recycle=3600,
+            )
+            with candidate_engine.connect() as conn:
+                print(f"[INFO] Successfully connected to MySQL database: `{DB_NAME}`")
+            engine = candidate_engine
+            break
+        except Exception as e:
+            if attempt < max_attempts:
+                print(f"[INFO] Waiting for MySQL ({attempt}/{max_attempts})...")
+                time.sleep(2)
+            else:
+                print(f"[WARNING] Could not connect to MySQL server ({e}). Falling back to SQLite.")
+    if engine is None:
         DATABASE_URL = "sqlite:///./ai_attendance.db"
         engine = create_engine(
             DATABASE_URL,
