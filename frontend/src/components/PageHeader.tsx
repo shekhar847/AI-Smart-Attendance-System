@@ -27,8 +27,8 @@ export default function PageHeader() {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl glass-card p-6 md:p-8 mb-8 border border-white/40 dark:border-slate-800/80 shadow-xl transition-all duration-300">
-      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-[#0891b2]/15 via-emerald-500/10 to-transparent blur-3xl" />
+    <div className="relative overflow-hidden rounded-3xl glass-card p-6 md:p-8 mb-8 border border-amber-200/60 dark:border-slate-800/80 shadow-xl transition-all duration-300">
+      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-[#0891b2]/15 via-amber-400/15 to-transparent blur-3xl" />
 
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div>
@@ -54,7 +54,7 @@ export default function PageHeader() {
             </button>
             <button
               onClick={() => router.push("/students")}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/60 dark:bg-slate-800/60 px-5 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-all duration-200 hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95"
+              className="inline-flex items-center gap-2 rounded-xl border border-amber-200/80 dark:border-slate-700 bg-[#fffdf5]/80 dark:bg-slate-800/60 px-5 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-all duration-200 hover:bg-[#faf3d6] dark:hover:bg-slate-700 active:scale-95"
             >
               Enroll Student Face
               <ArrowRight size={16} />
@@ -63,7 +63,7 @@ export default function PageHeader() {
         </div>
 
         {currentTime && (
-          <div className="flex flex-col sm:flex-row lg:flex-col gap-3 rounded-2xl bg-slate-100/70 dark:bg-slate-800/60 p-4 border border-slate-200/50 dark:border-slate-700/50 backdrop-blur-sm self-start lg:self-auto min-w-[220px]">
+          <div className="flex flex-col sm:flex-row lg:flex-col gap-3 rounded-2xl bg-[#faf3d6]/80 dark:bg-slate-800/60 p-4 border border-amber-200/60 dark:border-slate-700/50 backdrop-blur-sm self-start lg:self-auto min-w-[220px]">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0891b2]/15 text-[#0891b2] dark:text-[#22d3ee] font-bold">
                 <Calendar size={18} />

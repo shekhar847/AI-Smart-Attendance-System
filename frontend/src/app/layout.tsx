@@ -23,7 +23,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                const storedTheme = localStorage.getItem('theme');
+                const storedTheme = localStorage.getItem('theme_mode');
                 if (storedTheme === 'dark') {
                   document.documentElement.classList.add('dark');
                 } else {

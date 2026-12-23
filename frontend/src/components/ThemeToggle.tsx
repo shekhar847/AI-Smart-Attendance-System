@@ -13,7 +13,7 @@ export default function ThemeToggle({ className = "", onThemeChange }: ThemeTogg
   const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
-    const isDark = localStorage.getItem("theme") === "dark";
+    const isDark = localStorage.getItem("theme_mode") === "dark";
     setDarkMode(isDark);
     document.documentElement.classList.toggle("dark", isDark);
     onThemeChange?.(isDark);
@@ -23,7 +23,7 @@ export default function ThemeToggle({ className = "", onThemeChange }: ThemeTogg
     const nextDark = !darkMode;
     setDarkMode(nextDark);
     document.documentElement.classList.toggle("dark", nextDark);
-    localStorage.setItem("theme", nextDark ? "dark" : "light");
+    localStorage.setItem("theme_mode", nextDark ? "dark" : "light");
     onThemeChange?.(nextDark);
   };
 
