@@ -24,7 +24,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         placeholder={placeholder}
         className={`w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 ${
           Icon ? "pl-12" : "pl-4"
-        } pr-4 text-slate-700 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition-all duration-200 focus:border-[#0891b2] focus:ring-4 focus:ring-[#0891b2]/20 ${className}`}
+        } pr-4 text-slate-700 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition-all duration-200 focus:border-[#b45309] focus:ring-4 focus:ring-[#b45309]/20 ${className}`}
         {...props}
       />
     </div>

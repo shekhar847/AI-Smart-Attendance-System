@@ -44,7 +44,7 @@ export default function ProtectedRoute({
     return (
       <div className="flex min-h-screen w-full items-center justify-center bg-[#fffbea] dark:bg-[#090d16]">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#b45309] border-t-transparent"></div>
           <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Verifying security token...</span>
         </div>
       </div>

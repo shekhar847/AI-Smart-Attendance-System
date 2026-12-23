@@ -7,7 +7,7 @@ interface LogoProps {
 export default function Logo({ className = "" }: LogoProps) {
   return (
     <div className={`flex items-center gap-3 ${className}`}>
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0891b2] text-xl font-black text-white shadow-lg shadow-[#0891b2]/30">
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#b45309] text-xl font-black text-white shadow-lg shadow-[#b45309]/30">
         AI
       </div>
 

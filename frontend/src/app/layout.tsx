@@ -34,7 +34,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-[#fffbea] dark:bg-[#090d16] text-slate-900 dark:text-slate-100 min-h-screen selection:bg-cyan-500/30 selection:text-cyan-900 dark:selection:text-cyan-200">
+      <body className="bg-[#fffbea] dark:bg-[#090d16] text-slate-900 dark:text-slate-100 min-h-screen selection:bg-amber-500/30 selection:text-amber-900 dark:selection:text-amber-200">
         {children}
       </body>
     </html>

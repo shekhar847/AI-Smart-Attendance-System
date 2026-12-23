@@ -17,7 +17,7 @@ export default function StatCard({
   change = "+12%",
 }: StatCardProps) {
   return (
-    <div className="group relative overflow-hidden rounded-2xl glass-card p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-indigo-500/30">
+    <div className="group relative overflow-hidden rounded-2xl glass-card p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-amber-500/30">
       {/* Background Accent Glow on Hover */}
       <div
         className="pointer-events-none absolute -right-6 -bottom-6 h-24 w-24 rounded-full opacity-10 blur-xl transition-all duration-300 group-hover:opacity-25 group-hover:scale-150"

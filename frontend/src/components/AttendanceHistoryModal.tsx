@@ -68,10 +68,10 @@ export default function AttendanceHistoryModal({
             <img
               src={`${API.defaults.baseURL}/${student.photo}`}
               alt={student.name}
-              className="h-20 w-20 rounded-2xl border-2 border-[#0891b2] object-cover shadow-md"
+              className="h-20 w-20 rounded-2xl border-2 border-[#b45309] object-cover shadow-md"
             />
           ) : (
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#0891b2] text-white font-black text-2xl shadow-md shadow-[#0891b2]/25">
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#b45309] text-white font-black text-2xl shadow-md shadow-[#b45309]/25">
               {student.name.charAt(0).toUpperCase()}
             </div>
           )}
@@ -158,7 +158,7 @@ export default function AttendanceHistoryModal({
         <div className="mt-6 flex justify-end">
           <button
             onClick={onClose}
-            className="rounded-xl bg-[#0891b2] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#0e7490] shadow-md shadow-[#0891b2]/25"
+            className="rounded-xl bg-[#b45309] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#92400e] shadow-md shadow-[#b45309]/25"
           >
             Close
           </button>

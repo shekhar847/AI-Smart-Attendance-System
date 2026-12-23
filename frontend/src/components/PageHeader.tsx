@@ -28,12 +28,12 @@ export default function PageHeader() {
 
   return (
     <div className="relative overflow-hidden rounded-3xl glass-card p-6 md:p-8 mb-8 border border-amber-200/60 dark:border-slate-800/80 shadow-xl transition-all duration-300">
-      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-[#0891b2]/15 via-amber-400/15 to-transparent blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-[#b45309]/15 via-amber-400/15 to-transparent blur-3xl" />
 
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#0891b2]/30 bg-[#0891b2]/10 px-3.5 py-1 text-xs font-bold text-[#0891b2] dark:text-[#22d3ee] mb-3">
-            <Sparkles size={14} className="animate-spin text-[#0891b2]" /> AI SMART ATTENDANCE OS
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#b45309]/30 bg-[#b45309]/10 px-3.5 py-1 text-xs font-bold text-[#b45309] dark:text-[#fbbf24] mb-3">
+            <Sparkles size={14} className="animate-spin text-[#b45309]" /> AI SMART ATTENDANCE OS
           </div>
 
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -47,7 +47,7 @@ export default function PageHeader() {
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <button
               onClick={() => router.push("/attendance")}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0891b2] hover:bg-[#0e7490] px-5 py-2.5 text-sm font-black text-white shadow-lg shadow-[#0891b2]/25 transition-all duration-200 hover:scale-[1.02] hover:shadow-[#0891b2]/35 active:scale-95"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#b45309] hover:bg-[#92400e] px-5 py-2.5 text-sm font-black text-white shadow-lg shadow-[#b45309]/25 transition-all duration-200 hover:scale-[1.02] hover:shadow-[#b45309]/35 active:scale-95"
             >
               <Camera size={18} />
               Open Live Attendance Scanner
@@ -65,7 +65,7 @@ export default function PageHeader() {
         {currentTime && (
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3 rounded-2xl bg-[#faf3d6]/80 dark:bg-slate-800/60 p-4 border border-amber-200/60 dark:border-slate-700/50 backdrop-blur-sm self-start lg:self-auto min-w-[220px]">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0891b2]/15 text-[#0891b2] dark:text-[#22d3ee] font-bold">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#b45309]/15 text-[#b45309] dark:text-[#fbbf24] font-bold">
                 <Calendar size={18} />
               </div>
               <div>
@@ -82,7 +82,7 @@ export default function PageHeader() {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0891b2]/15 text-[#0891b2] dark:text-[#22d3ee] font-bold">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#b45309]/15 text-[#b45309] dark:text-[#fbbf24] font-bold">
                 <Clock size={18} />
               </div>
               <div>

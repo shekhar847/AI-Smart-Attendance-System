@@ -163,7 +163,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
               }
             }}
             placeholder="Search students, logs, cameras..."
-            className="w-full rounded-2xl border border-amber-200/70 dark:border-slate-800/80 bg-[#faf3d6]/75 dark:bg-slate-800/40 py-2.5 pl-11 pr-4 text-xs font-medium text-slate-700 dark:text-slate-200 placeholder-slate-400 outline-none transition focus:border-[#0891b2] focus:bg-[#fffdf5] dark:focus:bg-slate-900"
+            className="w-full rounded-2xl border border-amber-200/70 dark:border-slate-800/80 bg-[#faf3d6]/75 dark:bg-slate-800/40 py-2.5 pl-11 pr-4 text-xs font-medium text-slate-700 dark:text-slate-200 placeholder-slate-400 outline-none transition focus:border-[#b45309] focus:bg-[#fffdf5] dark:focus:bg-slate-900"
           />
           {searchOpen && (
             <div
@@ -216,14 +216,14 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
                   <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">
                     Notifications
                   </h3>
-                  <span className="rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-bold text-blue-600 dark:text-cyan-400">
+                  <span className="rounded-full bg-[#b45309]/10 px-2 py-0.5 text-[10px] font-bold text-[#b45309] dark:text-[#fbbf24]">
                     {unreadCount} new
                   </span>
                 </div>
                 {unreadCount > 0 && (
                   <button
                     onClick={markAllRead}
-                    className="flex items-center gap-1 text-[11px] font-semibold text-blue-600 dark:text-cyan-400 hover:underline"
+                    className="flex items-center gap-1 text-[11px] font-semibold text-[#b45309] dark:text-[#fbbf24] hover:underline"
                   >
                     <CheckCheck size={14} /> Mark all read
                   </button>
@@ -238,7 +238,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
                       className={`p-3 rounded-2xl transition ${
                         item.read
                           ? "bg-transparent text-slate-500 dark:text-slate-400"
-                          : "bg-blue-50/60 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200"
+                          : "bg-amber-100/50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -265,7 +265,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
                 <Link
                   href="/notifications"
                   onClick={() => setOpenNotifications(false)}
-                  className="text-xs font-bold text-blue-600 dark:text-cyan-400 hover:underline"
+                  className="text-xs font-bold text-[#b45309] dark:text-[#fbbf24] hover:underline"
                 >
                   View All Notifications
                 </Link>
@@ -280,7 +280,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
             onClick={() => setOpenMenu(!openMenu)}
             className="flex items-center gap-3 rounded-2xl border border-amber-200/70 dark:border-slate-800/80 bg-[#faf3d6]/80 dark:bg-slate-800/50 p-1.5 pr-3 transition hover:bg-[#f5ebc2] dark:hover:bg-slate-800"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0891b2] text-white font-black text-sm shadow-md">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#b45309] text-white font-black text-sm shadow-md">
               {admin?.name ? admin.name.charAt(0).toUpperCase() : "S"}
             </div>
             <div className="hidden sm:block text-left">
@@ -351,7 +351,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
             >
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0891b2] text-white font-bold shadow-lg shadow-[#0891b2]/25">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#b45309] text-white font-bold shadow-lg shadow-[#b45309]/25">
                     <User size={20} />
                   </div>
                   <div>
@@ -408,7 +408,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
               <div className="mt-6 flex justify-end">
                 <button
                   onClick={() => setShowProfileModal(false)}
-                  className="rounded-xl bg-[#0891b2] hover:bg-[#0e7490] px-6 py-2.5 text-sm font-bold text-white transition shadow-md"
+                  className="rounded-xl bg-[#b45309] hover:bg-[#92400e] px-6 py-2.5 text-sm font-bold text-white transition shadow-md"
                 >
                   Close
                 </button>

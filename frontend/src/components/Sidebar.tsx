@@ -147,17 +147,17 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       {/* 1. Header / Brand (Fixed Top) */}
       <div className="flex h-16 shrink-0 items-center justify-between px-5 border-b border-amber-200/60 dark:border-slate-800/60">
         <Link href="/dashboard" className="flex items-center gap-3 group">
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0891b2] to-[#06b6d4] text-white font-black text-lg shadow-lg shadow-[#0891b2]/30 group-hover:scale-105 transition-transform duration-200">
+          <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#b45309] to-[#d97706] text-white font-black text-lg shadow-lg shadow-[#b45309]/30 group-hover:scale-105 transition-transform duration-200">
             AI
             <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0891b2] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#0891b2]"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#b45309] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#b45309]"></span>
             </span>
           </div>
           <div>
             <h2 className="text-base font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
               SmartAttend
-              <span className="rounded-full bg-[#0891b2]/15 px-2 py-0.5 text-[10px] font-bold text-[#0891b2] dark:text-[#22d3ee] border border-[#0891b2]/30">
+              <span className="rounded-full bg-[#b45309]/15 px-2 py-0.5 text-[10px] font-bold text-[#b45309] dark:text-[#fbbf24] border border-[#b45309]/30">
                 v2.4
               </span>
             </h2>
@@ -180,7 +180,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         {/* User Role Tag */}
         <div className="mx-1 mb-3 px-3 py-2 rounded-xl bg-[#faf3d6]/90 dark:bg-slate-800/50 border border-amber-200/60 dark:border-slate-700/50 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="h-2 w-2 rounded-full bg-[#0891b2] animate-pulse"></div>
+            <div className="h-2 w-2 rounded-full bg-[#b45309] animate-pulse"></div>
             <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
               {role} Account
             </span>
@@ -206,13 +206,13 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                 onClick={onClose}
                 className={`group flex items-center gap-3.5 rounded-xl px-3.5 py-2.5 text-sm font-bold transition-all duration-200 ${
                   isActive
-                    ? "bg-[#0891b2] text-white shadow-md shadow-[#0891b2]/25"
+                    ? "bg-[#b45309] text-white shadow-md shadow-[#b45309]/25"
                     : "text-slate-600 dark:text-slate-400 hover:bg-[#faf3d6] dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 <span
                   className={`transition-transform duration-200 group-hover:scale-110 ${
-                    isActive ? "text-white" : "text-slate-400 dark:text-slate-500 group-hover:text-[#0891b2]"
+                    isActive ? "text-white" : "text-slate-400 dark:text-slate-500 group-hover:text-[#b45309]"
                   }`}
                 >
                   {item.icon}
@@ -229,10 +229,10 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
       {/* 3. Footer Area (Fixed Bottom: AI Core Status & Sign Out) */}
       <div className="shrink-0 p-3.5 border-t border-amber-200/60 dark:border-slate-800/60 space-y-2 bg-[#faf3d6]/75 dark:bg-[#0b0f19]">
-        <div className="rounded-xl bg-gradient-to-br from-[#0891b2]/10 via-[#06b6d4]/5 to-transparent p-2.5 border border-[#0891b2]/20">
+        <div className="rounded-xl bg-gradient-to-br from-[#b45309]/10 via-[#d97706]/5 to-transparent p-2.5 border border-[#b45309]/20">
           <div className="flex items-center gap-2 mb-1">
-            <Sparkles size={14} className="text-[#0891b2] animate-spin" />
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0891b2] dark:text-[#22d3ee]">
+            <Sparkles size={14} className="text-[#b45309] animate-spin" />
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#b45309] dark:text-[#fbbf24]">
               AI Core Status
             </span>
           </div>

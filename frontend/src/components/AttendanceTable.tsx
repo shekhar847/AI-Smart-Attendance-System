@@ -72,7 +72,7 @@ export default function AttendanceTable() {
             placeholder="Search by student or ID..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 py-2.5 pl-10 pr-4 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+            className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 py-2.5 pl-10 pr-4 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 outline-none transition focus:border-[#b45309] focus:ring-2 focus:ring-[#b45309]/20"
           />
         </div>
       </div>
@@ -102,7 +102,7 @@ export default function AttendanceTable() {
                   >
                     <td className="p-4 pl-6 md:pl-8">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0891b2] text-white font-black text-xs shadow-sm">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#b45309] text-white font-black text-xs shadow-sm">
                           {student?.name ? student.name.charAt(0).toUpperCase() : "S"}
                         </div>
                         <span className="font-bold text-slate-900 dark:text-white">

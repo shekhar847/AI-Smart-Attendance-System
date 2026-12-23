@@ -55,7 +55,7 @@ export default function DashboardPage() {
               title="Total Students"
               value={loading ? "..." : dashboard.students}
               icon={<Users size={24} />}
-              color="#0891b2"
+              color="#b45309"
               change="+5%"
             />
 

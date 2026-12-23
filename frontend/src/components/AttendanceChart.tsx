@@ -57,7 +57,7 @@ export default function AttendanceChart() {
     return (
       <div className="rounded-3xl glass-card p-6 md:p-8 shadow-xl border border-white/40 dark:border-slate-800/80 h-96 flex items-center justify-center">
         <div className="flex items-center gap-2 text-slate-400">
-          <Activity className="animate-spin text-blue-500" size={20} />
+          <Activity className="animate-spin text-[#b45309] dark:text-[#fbbf24]" size={20} />
           <span className="text-sm font-semibold">Loading Analytics...</span>
         </div>
       </div>
@@ -68,7 +68,7 @@ export default function AttendanceChart() {
     <div className="rounded-3xl glass-card p-6 md:p-8 shadow-xl border border-white/40 dark:border-slate-800/80 transition-all duration-300">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0891b2] dark:text-[#22d3ee] mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#b45309] dark:text-[#fbbf24] mb-1">
             <BarChart2 size={15} /> Dynamic Trend
           </div>
           <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">
@@ -81,7 +81,7 @@ export default function AttendanceChart() {
             onClick={() => setTimeframe("weekly")}
             className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
               timeframe === "weekly"
-                ? "bg-[#0891b2] text-white shadow-sm"
+                ? "bg-[#b45309] text-white shadow-sm"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
@@ -91,7 +91,7 @@ export default function AttendanceChart() {
             onClick={() => setTimeframe("biweekly")}
             className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
               timeframe === "biweekly"
-                ? "bg-[#0891b2] text-white shadow-sm"
+                ? "bg-[#b45309] text-white shadow-sm"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
@@ -106,8 +106,8 @@ export default function AttendanceChart() {
             <AreaChart data={chartData}>
               <defs>
                 <linearGradient id="attendanceGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#0891b2" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#0891b2" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#b45309" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="#b45309" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
@@ -133,7 +133,7 @@ export default function AttendanceChart() {
               <Area
                 type="monotone"
                 dataKey="present"
-                stroke="#0891b2"
+                stroke="#b45309"
                 strokeWidth={3}
                 fillOpacity={1}
                 fill="url(#attendanceGradient)"

@@ -12,13 +12,13 @@ export default function Footer({ className = "" }: FooterProps) {
     >
       <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:px-6 md:px-8">
         <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#0891b2] text-[10px] font-black text-white shadow-sm shadow-[#0891b2]/25">
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#b45309] text-[10px] font-black text-white shadow-sm shadow-[#b45309]/25">
             AI
           </span>
           <span className="font-bold text-slate-800 dark:text-slate-200">
             SmartAttend OS
           </span>
-          <span className="rounded-full border border-[#0891b2]/30 bg-[#0891b2]/10 px-2 py-0.5 text-[10px] font-bold text-[#0e7490] dark:text-[#22d3ee]">
+          <span className="rounded-full border border-[#b45309]/30 bg-[#b45309]/10 px-2 py-0.5 text-[10px] font-bold text-[#92400e] dark:text-[#fbbf24]">
             v2.5
           </span>
           <span className="hidden md:inline text-slate-400 dark:text-slate-600">•</span>
@@ -36,7 +36,7 @@ export default function Footer({ className = "" }: FooterProps) {
             href="https://github.com/shekhar847/AI-Smart-Attendance-System"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-slate-600 dark:text-slate-300 hover:text-[#0e7490] dark:hover:text-[#22d3ee] transition-colors"
+            className="inline-flex items-center gap-1 font-medium text-slate-600 dark:text-slate-300 hover:text-[#92400e] dark:hover:text-[#fbbf24] transition-colors"
           >
             GitHub <ExternalLink size={12} />
           </a>

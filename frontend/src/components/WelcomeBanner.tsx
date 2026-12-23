@@ -6,7 +6,7 @@ import { ArrowRight, Users, UserCheck } from "lucide-react";
 
 export default function WelcomeBanner() {
   return (
-    <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 p-8 text-white shadow-xl">
+    <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-[#92400e] via-[#b45309] to-[#d97706] p-8 text-white shadow-xl">
       <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
         <div className="max-w-2xl">
           <span className="rounded-full bg-white/20 px-4 py-2 text-sm font-medium backdrop-blur">
@@ -17,13 +17,13 @@ export default function WelcomeBanner() {
             AI Smart Attendance System
           </h1>
 
-          <p className="mt-4 text-blue-100 leading-7">
+          <p className="mt-4 text-amber-100 leading-7">
             Manage students, teachers and attendance with AI-powered face recognition from one modern dashboard.
           </p>
 
           <Link
             href="/reports"
-            className="mt-8 inline-flex items-center gap-3 rounded-xl bg-white px-6 py-3 font-semibold text-blue-600 transition duration-300 hover:scale-105 shadow-md"
+            className="mt-8 inline-flex items-center gap-3 rounded-xl bg-white px-6 py-3 font-semibold text-[#b45309] transition duration-300 hover:scale-105 shadow-md"
           >
             View Reports
             <ArrowRight size={18} />
@@ -37,7 +37,7 @@ export default function WelcomeBanner() {
                 <Users size={22} />
               </div>
               <div>
-                <p className="text-xs text-blue-100 font-medium">Smart Enrolled</p>
+                <p className="text-xs text-amber-100 font-medium">Smart Enrolled</p>
                 <p className="text-lg font-bold">Biometric DB</p>
               </div>
             </div>
@@ -50,7 +50,7 @@ export default function WelcomeBanner() {
                 <UserCheck size={22} />
               </div>
               <div>
-                <p className="text-xs text-blue-100 font-medium">Anti-Spoofing</p>
+                <p className="text-xs text-amber-100 font-medium">Anti-Spoofing</p>
                 <p className="text-lg font-bold">Real-time AI</p>
               </div>
             </div>
