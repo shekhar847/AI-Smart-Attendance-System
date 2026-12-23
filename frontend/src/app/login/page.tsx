@@ -177,7 +177,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <div className="relative flex min-h-screen flex-col bg-[#fffbea] dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-300">
       <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-40">
         <ThemeToggle />
       </div>
@@ -329,7 +329,7 @@ export default function LoginPage() {
       {/* Forgot Password Modal */}
       {showForgotModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4">
-          <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#0e1422] border border-slate-200 dark:border-slate-800 p-6 md:p-8 shadow-2xl animate-in zoom-in-95 duration-200">
+          <div className="w-full max-w-md rounded-3xl bg-[#fffdf5] dark:bg-[#0e1422] border border-amber-200/70 dark:border-slate-800 p-6 md:p-8 shadow-2xl animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0891b2] text-white font-bold shadow-md shadow-[#0891b2]/25">

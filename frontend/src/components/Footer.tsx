@@ -8,7 +8,7 @@ interface FooterProps {
 export default function Footer({ className = "" }: FooterProps) {
   return (
     <footer
-      className={`w-full border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-[#0b0f19]/80 backdrop-blur-md transition-colors duration-300 ${className}`}
+      className={`w-full border-t border-amber-200/60 dark:border-slate-800/80 bg-[#fffbea]/90 dark:bg-[#0b0f19]/80 backdrop-blur-md transition-colors duration-300 ${className}`}
     >
       <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:px-6 md:px-8">
         <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">

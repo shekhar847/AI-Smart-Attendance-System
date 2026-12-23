@@ -10,10 +10,10 @@ interface ThemeToggleProps {
 
 /** Shared light/dark theme toggle synced with localStorage and document root class. */
 export default function ThemeToggle({ className = "", onThemeChange }: ThemeToggleProps) {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
-    const isDark = localStorage.getItem("theme") !== "light";
+    const isDark = localStorage.getItem("theme") === "dark";
     setDarkMode(isDark);
     document.documentElement.classList.toggle("dark", isDark);
     onThemeChange?.(isDark);
@@ -31,7 +31,7 @@ export default function ThemeToggle({ className = "", onThemeChange }: ThemeTogg
     <button
       type="button"
       onClick={toggleDarkMode}
-      className={`relative flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:scale-105 cursor-pointer ${className}`}
+      className={`relative flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-200/70 dark:border-slate-800/80 bg-[#faf3d6]/80 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 transition hover:bg-[#f5ebc2] dark:hover:bg-slate-800 hover:scale-105 cursor-pointer ${className}`}
       title="Toggle Theme"
       aria-label="Toggle Theme"
     >

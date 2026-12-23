@@ -26,12 +26,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   }, []);
 
   return (
-    <div className="relative flex min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-300 overflow-x-clip">
+    <div className="relative flex min-h-screen bg-[#fffbea] dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-300 overflow-x-clip">
       {/* Background Ambient Glow Elements */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-blue-500/10 dark:bg-cyan-500/10 blur-[120px] animate-pulse-glow" />
+        <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-amber-300/20 dark:bg-cyan-500/10 blur-[120px] animate-pulse-glow" />
         <div
-          className="absolute top-1/3 -right-40 h-96 w-96 rounded-full bg-indigo-500/10 dark:bg-blue-600/10 blur-[140px] animate-pulse-glow"
+          className="absolute top-1/3 -right-40 h-96 w-96 rounded-full bg-yellow-200/25 dark:bg-blue-600/10 blur-[140px] animate-pulse-glow"
           style={{ animationDelay: "2s" }}
         />
         <div
@@ -54,7 +54,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       {/* Main Content Area */}
       <div className="relative z-10 flex min-h-screen flex-1 flex-col lg:ml-72 transition-all duration-300 min-w-0">
         {/* Sticky Header Topbar */}
-        <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0b0f19] transition-all duration-300 shadow-sm">
+        <header className="sticky top-0 z-50 w-full border-b border-amber-200/60 dark:border-slate-800/80 bg-[#fffbea]/95 dark:bg-[#0b0f19] backdrop-blur-md transition-all duration-300 shadow-sm">
           <Topbar onToggleSidebar={() => setSidebarOpen((prev) => !prev)} />
         </header>
 

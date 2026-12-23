@@ -21,10 +21,10 @@ export default function HomePage() {
   }, [router]);
 
   return (
-    <div className="flex h-screen w-screen items-center justify-center bg-slate-900 text-white">
+    <div className="flex h-screen w-screen items-center justify-center bg-[#fffbea] dark:bg-[#090d16] text-slate-900 dark:text-white">
       <div className="flex flex-col items-center gap-4">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-500 border-t-transparent"></div>
-        <p className="text-sm font-medium text-slate-400">Loading AI Attendance OS...</p>
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#0891b2] border-t-transparent"></div>
+        <p className="text-sm font-medium text-slate-600 dark:text-slate-400">Loading AI Attendance OS...</p>
       </div>
     </div>
   );

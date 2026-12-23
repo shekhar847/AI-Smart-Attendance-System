@@ -140,12 +140,12 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
   return (
     <aside
-      className={`fixed top-0 bottom-0 left-0 z-50 flex w-72 flex-col border-r border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-2xl transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+      className={`fixed top-0 bottom-0 left-0 z-50 flex w-72 flex-col border-r border-amber-200/60 dark:border-slate-800/80 bg-[#fffbea]/95 dark:bg-[#0b0f19]/95 backdrop-blur-2xl transition-transform duration-300 ease-in-out lg:translate-x-0 ${
         isOpen ? "translate-x-0" : "-translate-x-full"
       }`}
     >
       {/* 1. Header / Brand (Fixed Top) */}
-      <div className="flex h-16 shrink-0 items-center justify-between px-5 border-b border-slate-200/60 dark:border-slate-800/60">
+      <div className="flex h-16 shrink-0 items-center justify-between px-5 border-b border-amber-200/60 dark:border-slate-800/60">
         <Link href="/dashboard" className="flex items-center gap-3 group">
           <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0891b2] to-[#06b6d4] text-white font-black text-lg shadow-lg shadow-[#0891b2]/30 group-hover:scale-105 transition-transform duration-200">
             AI
@@ -178,7 +178,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       {/* 2. Middle Navigation Section (Smooth Scrolling) */}
       <div className="flex-1 overflow-y-auto overflow-x-hidden sidebar-scroll px-3 py-3">
         {/* User Role Tag */}
-        <div className="mx-1 mb-3 px-3 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 flex items-center justify-between">
+        <div className="mx-1 mb-3 px-3 py-2 rounded-xl bg-[#faf3d6]/90 dark:bg-slate-800/50 border border-amber-200/60 dark:border-slate-700/50 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="h-2 w-2 rounded-full bg-[#0891b2] animate-pulse"></div>
             <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
@@ -207,7 +207,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                 className={`group flex items-center gap-3.5 rounded-xl px-3.5 py-2.5 text-sm font-bold transition-all duration-200 ${
                   isActive
                     ? "bg-[#0891b2] text-white shadow-md shadow-[#0891b2]/25"
-                    : "text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white"
+                    : "text-slate-600 dark:text-slate-400 hover:bg-[#faf3d6] dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 <span
@@ -228,7 +228,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       </div>
 
       {/* 3. Footer Area (Fixed Bottom: AI Core Status & Sign Out) */}
-      <div className="shrink-0 p-3.5 border-t border-slate-200/60 dark:border-slate-800/60 space-y-2 bg-slate-50/80 dark:bg-[#0b0f19]">
+      <div className="shrink-0 p-3.5 border-t border-amber-200/60 dark:border-slate-800/60 space-y-2 bg-[#faf3d6]/75 dark:bg-[#0b0f19]">
         <div className="rounded-xl bg-gradient-to-br from-[#0891b2]/10 via-[#06b6d4]/5 to-transparent p-2.5 border border-[#0891b2]/20">
           <div className="flex items-center gap-2 mb-1">
             <Sparkles size={14} className="text-[#0891b2] animate-spin" />

@@ -36,7 +36,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
   const [openNotifications, setOpenNotifications] = useState(false);
   const [mounted, setMounted] = useState(false);
 
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
 
   const menuRef = useRef<HTMLDivElement>(null);
   const notificationRef = useRef<HTMLDivElement>(null);
@@ -163,12 +163,12 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
               }
             }}
             placeholder="Search students, logs, cameras..."
-            className="w-full rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-800/40 py-2.5 pl-11 pr-4 text-xs font-medium text-slate-700 dark:text-slate-200 placeholder-slate-400 outline-none transition focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900"
+            className="w-full rounded-2xl border border-amber-200/70 dark:border-slate-800/80 bg-[#faf3d6]/75 dark:bg-slate-800/40 py-2.5 pl-11 pr-4 text-xs font-medium text-slate-700 dark:text-slate-200 placeholder-slate-400 outline-none transition focus:border-[#0891b2] focus:bg-[#fffdf5] dark:focus:bg-slate-900"
           />
           {searchOpen && (
             <div
-              style={{ backgroundColor: darkMode ? "#0b0f19" : "#ffffff", opacity: 1 }}
-              className="dropdown-opaque-box absolute left-0 right-0 mt-2 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-2 shadow-2xl z-50"
+              style={{ backgroundColor: darkMode ? "#0b0f19" : "#fffdf5", opacity: 1 }}
+              className="dropdown-opaque-box absolute left-0 right-0 mt-2 rounded-2xl border border-amber-200/80 dark:border-slate-700/80 p-2 shadow-2xl z-50"
             >
               {quickRoutes.map((item) => (
                 <button
@@ -195,7 +195,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
         <div className="relative" ref={notificationRef}>
           <button
             onClick={() => setOpenNotifications(!openNotifications)}
-            className="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:scale-105"
+            className="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-200/70 dark:border-slate-800/80 bg-[#faf3d6]/80 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 transition hover:bg-[#f5ebc2] dark:hover:bg-slate-800 hover:scale-105"
           >
             <Bell size={20} />
             {unreadCount > 0 && (
@@ -208,8 +208,8 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
 
           {openNotifications && (
             <div
-              style={{ backgroundColor: darkMode ? "#0b0f19" : "#ffffff", opacity: 1 }}
-              className="dropdown-opaque-box absolute right-0 mt-3 w-80 sm:w-96 rounded-3xl border border-slate-200 dark:border-slate-700/80 p-4 shadow-2xl shadow-black/80 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+              style={{ backgroundColor: darkMode ? "#0b0f19" : "#fffdf5", opacity: 1 }}
+              className="dropdown-opaque-box absolute right-0 mt-3 w-80 sm:w-96 rounded-3xl border border-amber-200/80 dark:border-slate-700/80 p-4 shadow-2xl shadow-black/20 dark:shadow-black/80 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200/60 dark:border-slate-800/60">
                 <div className="flex items-center gap-2">
@@ -278,7 +278,7 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
         <div className="relative" ref={menuRef}>
           <button
             onClick={() => setOpenMenu(!openMenu)}
-            className="flex items-center gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-800/50 p-1.5 pr-3 transition hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="flex items-center gap-3 rounded-2xl border border-amber-200/70 dark:border-slate-800/80 bg-[#faf3d6]/80 dark:bg-slate-800/50 p-1.5 pr-3 transition hover:bg-[#f5ebc2] dark:hover:bg-slate-800"
           >
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0891b2] text-white font-black text-sm shadow-md">
               {admin?.name ? admin.name.charAt(0).toUpperCase() : "S"}
@@ -296,8 +296,8 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
 
           {openMenu && (
             <div
-              style={{ backgroundColor: darkMode ? "#0b0f19" : "#ffffff", opacity: 1 }}
-              className="dropdown-opaque-box absolute right-0 mt-3 w-56 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-2 shadow-2xl shadow-black/80 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+              style={{ backgroundColor: darkMode ? "#0b0f19" : "#fffdf5", opacity: 1 }}
+              className="dropdown-opaque-box absolute right-0 mt-3 w-56 rounded-2xl border border-amber-200/80 dark:border-slate-700/80 p-2 shadow-2xl shadow-black/20 dark:shadow-black/80 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
             >
               <div className="px-3 py-2 border-b border-slate-200/60 dark:border-slate-800/60">
                 <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
@@ -346,8 +346,8 @@ export default function Topbar({ onToggleSidebar }: TopbarProps) {
         createPortal(
           <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-4">
             <div
-              style={{ backgroundColor: darkMode ? "#0b0f19" : "#ffffff", opacity: 1 }}
-              className="dropdown-opaque-box w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-800 p-6 md:p-8 shadow-2xl animate-in zoom-in-95 duration-200"
+              style={{ backgroundColor: darkMode ? "#0b0f19" : "#fffdf5", opacity: 1 }}
+              className="dropdown-opaque-box w-full max-w-md rounded-3xl border border-amber-200/80 dark:border-slate-800 p-6 md:p-8 shadow-2xl animate-in zoom-in-95 duration-200"
             >
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-3">
